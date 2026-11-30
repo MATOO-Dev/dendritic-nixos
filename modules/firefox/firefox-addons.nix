@@ -37,8 +37,6 @@
 					(get-extension "open-multiple-urls" "openmultipleurls@ustat.de" false "menupanel")
 					# password manager
 					(get-extension "proton-pass" "78272b6fa58f4a1abaac99321d503a20@proton.me" true "navbar")
-					# in-browser vpn integration
-					(get-extension "proton-vpn-firefox-extension" "vpn@proton.ch" false "menupanel")
 					# stop translating reddit pages
 					(get-extension "reddituntranslate" "reddit-url-redirector@kichkoupi.com" false "menupanel")
 					# redirect to the official nixos wiki
