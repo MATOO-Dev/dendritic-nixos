@@ -48,7 +48,6 @@
 					}
 					# uni exercise outputs
 					{app-id = ".*-Exercise-.*";}
-					{title = ".*-Exercise-.*";}
 					{app-id = "berg.exe";}
 					# password manager popup
 					{
