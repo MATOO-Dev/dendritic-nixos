@@ -15,7 +15,7 @@
 					(inputs.plymouth-spin.packages.${pkgs.stdenv.hostPlatform.system}.plymouth-nixos-chase.override
 						{
 							settings = {
-								height = 800;
+								height = 600;
 								ticks = 6; # update rate, lower is faster
 								trail = 4; # how many lambdas after the current are still lit up
 							};
