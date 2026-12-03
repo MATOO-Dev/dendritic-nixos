@@ -11,7 +11,7 @@
 
 	perSystem = {pkgs, ...}: {
 		packages.noctalia =
-			inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+			inputs.wrapper-modules.wrappers.noctalia.wrap {
 				inherit pkgs;
 				# to regenerate settings file, run
 				# noctalia-shell ipc call state all > ./modules/noctalia/noctalia.json

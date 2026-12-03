@@ -30,7 +30,7 @@
 		nvf.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
 		# theming
-		stylix.url = "github:nix-community/stylix/release-26.05"; # TODO: Update to 26.11 once released
+		stylix.url = "github:nix-community/stylix"; # TODO: Update to branch 26.11 once released
 		stylix.inputs.nixpkgs.follows = "nixpkgs";
 
 		# search nixpkgs files

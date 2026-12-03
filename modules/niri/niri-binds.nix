@@ -28,10 +28,9 @@
 				props.hotkey-overlay-title = "Run app launcher: noctalia";
 				content.spawn = [
 					"${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia}"
-					"ipc"
-					"call"
+					"msg"
+					"panel-toggle"
 					"launcher"
-					"toggle"
 				];
 			};
 			"Mod+N" = _: {
@@ -47,18 +46,18 @@
 							name = "save-replay";
 							runtimeInputs = with pkgs; [killall libnotify];
 							text = ''
-								if killall -SIGUSR1 gpu-screen-recorder
-								then notify-send "GPU Screen Recorder" "🟢 Replay saved"
-								else notify-send "GPU Screen Recorder" "❌ Failed to save replay"
-								fi
-							'';
+                								if killall -SIGUSR1 gpu-screen-recorder
+                								then notify-send "GPU Screen Recorder" "🟢 Replay saved"
+                								else notify-send "GPU Screen Recorder" "❌ Failed to save replay"
+                								fi
+              '';
 						});
 			};
 			"Pause" = _: {
 				props.hotkey-overlay-title = "Discord: toggle mute";
 				content.spawn-sh = ''
-					${lib.getExe pkgs.discover-overlay} --rpc --toggle-mute
-				'';
+          					${lib.getExe pkgs.discover-overlay} --rpc --toggle-mute
+        '';
 			};
 			"Ctrl+Shift+Escape" = _: {
 				props.hotkey-overlay-title = "Launch process manager: mission center";
@@ -67,16 +66,16 @@
 			"Alt+Z" = _: {
 				props.hotkey-overlay-title = "Open UI: gpu screen recorder";
 				content.spawn-sh = ''
-					SECONDS=0
-					while [[ 2 -gt $SECONDS ]]; do
-					if niri msg windows | grep 'App ID: "gsr-ui"' > /dev/null; then
-						niri msg action move-window-to-floating
-						niri msg action set-window-width 2560
-						niri msg action set-window-height 1440
-						exit
-					fi
-					done
-				'';
+          					SECONDS=0
+          					while [[ 2 -gt $SECONDS ]]; do
+          					if niri msg windows | grep 'App ID: "gsr-ui"' > /dev/null; then
+          						niri msg action move-window-to-floating
+          						niri msg action set-window-width 2560
+          						niri msg action set-window-height 1440
+          						exit
+          					fi
+          					done
+        '';
 			};
 
 			#################

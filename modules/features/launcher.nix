@@ -1,12 +1,5 @@
 {
 	flake.homeModules.launcher = {lib, ...}: {
-		programs.rofi = {
-			enable = true;
-			modes = [
-				"drun"
-			];
-		};
-
 		programs.vicinae = {
 			enable = true;
 			settings = {
