@@ -8,10 +8,10 @@
 			cargo-deny # cargo denpendency linting / license checking
 			clang # clang compiler
 			clang-tools # additional tools for clang
-			unstable.devenv # development shells powered by nix
+			devenv # development shells powered by nix
 			gdb # c++ / rust compiler
 			unstable.godot # game engine
-			unstable.material-maker # PBR material tool
+			material-maker # PBR material tool
 			renderdoc # graphics programming debugger
 			rustc # rust compiler
 			rustlings # rust beginner exercises

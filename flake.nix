@@ -5,11 +5,11 @@
 
 	inputs = {
 		# packages
-		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+		nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 		nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
 		# home manager
-		home-manager.url = "github:nix-community/home-manager/release-26.05";
+		home-manager.url = "github:nix-community/home-manager/release-26.11";
 		home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
 		# impermanence
@@ -25,19 +25,19 @@
 		disko.inputs.nixpkgs.follows = "nixpkgs-unstable";
 		# lanzaboote.url = "github:nix-community/lanzaboote"; # secure boot
 
-		# # nvim
+		# nvim
 		nvf.url = "github:notashelf/nvf";
 		nvf.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-		# # theming
-		stylix.url = "github:nix-community/stylix/release-26.05";
+		# theming
+		stylix.url = "github:nix-community/stylix/release-26.05"; # TODO: Update to 26.11 once released
 		stylix.inputs.nixpkgs.follows = "nixpkgs";
 
-		# # search nixpkgs files
+		# search nixpkgs files
 		nix-index-database.url = "github:nix-community/nix-index-database";
 		nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
-		# # run arbitrary binaries
+		# run arbitrary binaries
 		nix-alien.url = "github:thiagokokada/nix-alien";
 		nix-alien.inputs.nixpkgs.follows = "nixpkgs";
 

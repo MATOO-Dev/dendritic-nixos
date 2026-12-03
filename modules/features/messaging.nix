@@ -1,16 +1,18 @@
 {inputs, ...}: {
 	flake.homeModules.messaging = {pkgs, ...}: {
 		home.packages = with pkgs; [
-			discover-overlay
-			unstable.signal-desktop
-			zapzap
+			discover-overlay # discord overlay
+			element-desktop # matrix client
+			fluffychat # matrix client
+			signal-desktop # messenger
+			zapzap # whatsapp frontend
 		];
 
 		imports = [inputs.nixcord.homeModules.nixcord];
 		programs.nixcord = {
 			enable = true;
-			discord.package = pkgs.discord;
-			# discord.package = pkgs.unstable.discord;
+			# discord.package = pkgs.discord;
+			discord.package = pkgs.unstable.discord;
 			discord.vencord.enable = true;
 			vesktop.enable = false;
 			config = {
