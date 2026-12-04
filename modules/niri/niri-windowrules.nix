@@ -185,6 +185,14 @@
 				];
 				background-effect = {blur = true;};
 			}
+
+			# # overview background
+			# {
+			# 	matches = [
+			# 		{namespace = "noctalia-wallpaper";}
+			# 	];
+			# 	place-within-backdrop = true;
+			# }
 		];
 	};
 }
