@@ -16,9 +16,9 @@
 				name = "niri-tile-to-n";
 				runtimeInputs = [pkgs.python3];
 				text = ''
-					# tile the first 2 windows, then scroll
-					exec python3 ${niri-tweaks}/niri_tile_to_n.py -n 2
-				'';
+          					# tile the first 2 windows, then scroll
+          					exec python3 ${niri-tweaks}/niri_tile_to_n.py -n 2
+        '';
 			};
 	in {
 		settings.spawn-at-startup = [
@@ -28,11 +28,11 @@
 			(lib.getExe pkgs.sunsetr)
 			# (lib.getExe pkgs.waybar)
 			(lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia)
-			(lib.getExe (pkgs.writeShellApplication {
-						name = "vicinae-server";
-						runtimeInputs = with pkgs; [vicinae];
-						text = ''vicinae server'';
-					}))
+			# (lib.getExe (pkgs.writeShellApplication {
+			# 			name = "vicinae-server";
+			# 			runtimeInputs = with pkgs; [vicinae];
+			# 			text = ''vicinae server'';
+			# 		}))
 			# (lib.getExe pkgs.kdeconnect-indicator)
 			(lib.getExe (
 					pkgs.writeShellApplication {

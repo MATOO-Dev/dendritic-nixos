@@ -1,7 +1,7 @@
 {
 	flake.homeModules.launcher = {lib, ...}: {
 		programs.vicinae = {
-			enable = true;
+			enable = false;
 			settings = {
 				favorites = [];
 				fallbacks = [];
