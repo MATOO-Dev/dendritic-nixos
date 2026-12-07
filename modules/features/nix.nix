@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+	inputs,
+	self,
+	...
+}: {
 	imports = [
 		inputs.flake-parts.flakeModules.modules
 		inputs.home-manager.flakeModules.home-manager
@@ -20,6 +24,21 @@
 				inherit system;
 				config.allowUnfree = true;
 				overlays = [inputs.self.overlays.unstable];
+			};
+
+		# alejandra is formatted using a config file
+		# create a custom version of alejandra that interpolates the config as cmdline arg
+		# allows settings to apply to all nix files without requiring the config there
+		packages.alejandra =
+			pkgs.writeShellApplication {
+				name = "alejandra";
+				runtimeInputs = with pkgs; [alejandra];
+				text = let
+					alejandraConfig =
+						pkgs.writers.writeTOML "alejandra.toml" {
+							indentation = "Tabs";
+						};
+				in ''alejandra --experimental-config ${alejandraConfig} "$@"'';
 			};
 	};
 
@@ -56,11 +75,14 @@
 		};
 	};
 
-	flake.homeModules.nix = {
+	flake.homeModules.nix = {pkgs, ...}: {
 		imports = [inputs.nix-index-database.homeModules.default];
 		# see https://github.com/hercules-ci/flake-parts/issues/74
 		nixpkgs.config.allowUnfree = true;
 		nixpkgs.overlays = [inputs.self.overlays.unstable];
 		programs.man.generateCaches = false;
+		home.packages = [
+			self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
+		];
 	};
 }
