@@ -56,6 +56,13 @@ in {
 										# see which parts & how much of the disk is used
 										allowDiscards = true;
 									};
+									# TODO: make a full backup & enroll yubikey
+									# will probably require reinstall
+									# enroll yubikey
+									# enrollFido2 = true;
+									# automatic random recovery key for yubikey
+									# will be displayed as QR code to save
+									# enrollRecovery = true;
 									content = {
 										type = "btrfs";
 										extraArgs = ["-f"];
