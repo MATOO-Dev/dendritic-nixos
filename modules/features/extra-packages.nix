@@ -29,7 +29,7 @@
 			ffmpegthumbnailer # create file explorer thumbnails
 			foliate # ebook reader # TODO: consider readest or koreader
 			gimp # image editor
-			gnome-disk-utility # disk management tool
+			# gnome-disk-utility # disk management tool
 			gnome-obfuscate # information censor
 			gnucash # personal finace manager
 			# gnuplot # graph plotting
@@ -44,7 +44,7 @@
 			# libreoffice # office suite
 			# masterpdfeditor # pdf editor
 			mission-center # task manager
-			# nautilus # file browser
+			nautilus # file browser
 			numbat # scientific calculation lang
 			unstable.obsidian # note taking tool
 			# onlyoffice-bin # office suite
