@@ -21,67 +21,7 @@ enabled = false
 tint_intensity = 0.30000001192092896
 
 [bar]
-order = [ "widgers", "widgets" ]
-
-    [bar.widgers]
-    auto_hide = false
-    auto_hide_delay_ms = 0
-    auto_hide_reserve_space = false
-    background_opacity = 1.0
-    border = "outline_variant"
-    border_width = 0.0
-    capsule = false
-    capsule_border_width = 1.0
-    capsule_fill = "surface_container"
-    capsule_group = []
-    capsule_opacity = 1.0
-    capsule_padding = 6.0
-    capsule_thickness = 0.75999999046325684
-    center = []
-    compositor_blur = true
-    concave_edge_corners = true
-    contact_shadow = false
-    enabled = true
-    end = [
-        "media",
-        "tray",
-        "notifications",
-        "clipboard",
-        "network",
-        "bluetooth",
-        "volume",
-        "brightness",
-        "battery",
-        "control-center",
-        "session"
-    ]
-    font_scale = 1.0
-    font_weight = 500
-    hover_highlight = true
-    layer = "top"
-    margin_edge = 0
-    margin_ends = 100
-    margin_opposite_edge = 0
-    padding = 14
-    panel_overlap = 1
-    position = "top"
-    radius = 12
-    radius_bottom_left = 12
-    radius_bottom_right = 12
-    radius_top_left = 12
-    radius_top_right = 12
-    reserve_space = true
-    scale = 1.0
-    shadow = true
-    show_on_workspace_switch = true
-    show_tooltip = true
-    smart_auto_hide = false
-    start = [ "launcher", "wallpaper", "workspaces" ]
-    thickness = 34
-    widget_spacing = 6
-
-        [bar.widgers.dead_zone]
-        click_through = false
+order = [ "widgets" ]
 
     [bar.widgets]
     auto_hide = false
