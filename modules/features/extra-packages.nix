@@ -14,7 +14,7 @@
 			# amberol # music player
 			anki # flashcards
 			audacity # audio editor
-			ausweisapp # id verification
+			unstable.ausweisapp # id verification
 			bitwarden-desktop # password manager
 			bitwarden-cli # password manager
 			blender # 3d modeling

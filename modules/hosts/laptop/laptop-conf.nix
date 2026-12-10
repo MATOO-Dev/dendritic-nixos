@@ -14,6 +14,7 @@
 					email
 					extraPackages
 					# fingerprint
+					firewall
 					fonts
 					gaming
 					graphics

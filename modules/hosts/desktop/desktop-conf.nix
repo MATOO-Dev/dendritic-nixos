@@ -15,6 +15,7 @@
 					compatibility
 					email
 					extraPackages
+					firewall
 					fonts
 					gaming
 					graphics
