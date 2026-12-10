@@ -33,7 +33,8 @@
 			# 			runtimeInputs = with pkgs; [vicinae];
 			# 			text = ''vicinae server'';
 			# 		}))
-			# (lib.getExe pkgs.kdeconnect-indicator)
+			"kdeconnect-indicator" # keep this or rework it using lib.getExe'?
+			# (lib.getExe pkgs.kdeconnect-indicator) # wrong package, its bundled
 			(lib.getExe (
 					pkgs.writeShellApplication {
 						name = "set-wallpaper";
