@@ -12,10 +12,16 @@
 
 				mouse.accel-profile = "flat";
 
-				touchpad.tap = _: {};
-				touchpad.accel-profile = "flat";
-				# disable while typing
-				touchpad.dwt = _: {};
+				touchpad = {
+					tap = _: {};
+					accel-profile = "flat";
+					# disable while typing
+					dwt = _: {};
+					# tap and drag
+					drag = true;
+					# keep drag when repositioning finger
+					drag-lock = _: {};
+				};
 			};
 
 			cursor = {
