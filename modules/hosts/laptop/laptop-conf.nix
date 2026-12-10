@@ -19,6 +19,7 @@
 					graphics
 					input
 					kanata
+					kdeconnect
 					kernel
 					locale
 					localsend

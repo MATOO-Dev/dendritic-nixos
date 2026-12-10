@@ -19,6 +19,7 @@
 					gaming
 					graphics
 					input
+					kdeconnect
 					kernel
 					locale
 					localsend
