@@ -55,7 +55,6 @@
 			pixieditor # image editor
 			proton-authenticator # 2FA code generator
 			proton-pass # password-manager
-			proton-vpn # vpn client
 			ripgrep # grep through files
 			scrcpy # mirror android to pc
 			# spotify # music app # also consider spicetify
