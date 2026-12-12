@@ -2,14 +2,20 @@
 	flake.homeModules.firefox = {
 		programs.firefox.profiles.matoo = {
 			search = {
-				default = "ecosia";
-				privateDefault = "ecosia";
+				default = "searxng";
+				privateDefault = "searxng";
 				force = true; # fix firefox search config file being in the way of rebuilds
 
 				engines = {
 					google.metaData.alias = "@g";
 					bing.metaData.hidden = true;
 					duckduckgo.metaData.hidden = false;
+					searxng = {
+						name = "SearXNG search";
+						icon = "https://searx.ononoki.org/favicon.ico";
+						urls = [{template = "https://searx.ononoki.org/search?q={searchTerms}";}];
+						definesAliases = ["@x"];
+					};
 					ecosia = {
 						name = "Ecosia search";
 						icon = "https://ecosia.org/favicon.ico";
