@@ -9,6 +9,7 @@ let
 		rm = "rmtrash";
 		rmdir = "rmdirtrash";
 		gitreset = "git reset --hard origin/main";
+		"nh all switch" = "nh home switch && nh os switch";
 	};
 in {
 	flake.homeModules.shells = {pkgs, ...}: {
@@ -54,11 +55,11 @@ in {
 				}
 			];
 			initContent = ''
-				# case-insensitive autocompletion
-				zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-				# enable ls colors for autocompletion
-				zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
-			'';
+        				# case-insensitive autocompletion
+        				zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+        				# enable ls colors for autocompletion
+        				zstyle ':completion:*' list-colors "''${(s.:.)LS_COLORS}"
+      '';
 			# env vars
 			# editor = nv
 			# visual = nv
@@ -72,8 +73,8 @@ in {
 			generateCompletions = true;
 			shellAbbrs = shell-aliases;
 			interactiveShellInit = ''
-				set fish_greeting # disable greeting
-			'';
+        				set fish_greeting # disable greeting
+      '';
 		};
 
 		programs.zoxide = {
