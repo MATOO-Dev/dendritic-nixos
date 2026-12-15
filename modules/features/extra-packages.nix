@@ -58,7 +58,6 @@
 			ripgrep # grep through files
 			scrcpy # mirror android to pc
 			# spotify # music app # also consider spicetify
-			tldr # simplified man pages
 			tree # print file tree
 			# tutabridge # not packaged
 			tutanota-desktop # mail / calendar client

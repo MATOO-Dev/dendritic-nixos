@@ -4,7 +4,6 @@ let
 		open = "xdg-open";
 		ff = "fastfetch";
 		ls = "eza --icons auto";
-		top = "btop";
 		clear = "printf '\\033[2J\\033[3J\\033[1;1H'"; # clears scrollback buffer as well
 		rm = "rmtrash";
 		rmdir = "rmdirtrash";
@@ -85,12 +84,18 @@ in {
 			options = ["--cmd j"];
 		};
 
+		# simplified man pages
+		services.tldr-update = {
+			enable = true;
+		};
+
 		home.packages = with pkgs; [
 			bat
 			btop
 			eza
 			fzf
 			rmtrash
+			tldr
 		];
 	};
 }
