@@ -80,6 +80,8 @@
 		# see https://github.com/hercules-ci/flake-parts/issues/74
 		nixpkgs.config.allowUnfree = true;
 		nixpkgs.overlays = [inputs.self.overlays.unstable];
+		# run programs without installing them
+		programs.nix-index-database.comma.enable = true;
 		programs.man.generateCaches = false;
 		home.packages = [
 			self.packages.${pkgs.stdenv.hostPlatform.system}.nvim
