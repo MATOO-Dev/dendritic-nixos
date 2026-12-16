@@ -10,7 +10,12 @@
 		];
 	};
 
-	flake.homeModules.email = {
+	flake.homeModules.email = {pkgs, ...}: {
+		home.packages = with pkgs; [
+			# tutabridge # not packaged
+			tutanota-desktop # mail / calendar client
+		];
+
 		programs.thunderbird = {
 			enable = true;
 			# settings = {

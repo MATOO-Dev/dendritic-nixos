@@ -59,8 +59,6 @@
 			scrcpy # mirror android to pc
 			# spotify # music app # also consider spicetify
 			tree # print file tree
-			# tutabridge # not packaged
-			tutanota-desktop # mail / calendar client
 			tuxedo # cli todo list manager
 			typst # typst compiler
 			unzip # unzipping from cli
