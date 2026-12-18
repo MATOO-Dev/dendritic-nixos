@@ -58,6 +58,6 @@
 		plymouth-spin.url = "github:DanielTallon/nix-packages";
 
 		# luciole file manager
-		luciole.url = "github:noctalia-dev/luciole";
+		luciole.url = "github:noctalia-dev/luciole/cachix";
 	};
 }

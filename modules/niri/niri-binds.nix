@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+	self,
+	inputs,
+	...
+}: {
 	flake.modules.niri.binds = {
 		pkgs,
 		lib,
@@ -41,7 +45,7 @@
 			# };
 			"Mod+N" = _: {
 				props.hotkey-overlay-title = "Open file manager: luciole";
-				content.spawn = lib.getExe pkgs.unstable.luciole;
+				content.spawn = lib.getExe inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
 			};
 			"Mod+Pause" = _: {
 				props.hotkey-overlay-title = "Save replay; gpu screen recorder";

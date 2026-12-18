@@ -11,10 +11,17 @@
 			extraPortals = [
 				inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
 			];
-			config.common = {
-				"org.freedesktop.impl.portal.FileChooser" = ["luciole"];
+			config = {
+				common."org.freedesktop.impl.portal.FileChooser" = ["luciole"];
 				niri."org.freedesktop.impl.portal.FileChooser" = ["luciole"];
 			};
+		};
+
+		# prevent building luciole from source
+		nix.settings = {
+			extra-substituters = ["https://noctalia.cachix.org"];
+			# for the key, see https://docs.noctalia.dev/luciole/installation/?section=binary-cache
+			extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
 		};
 	};
 
@@ -27,8 +34,6 @@
 			};
 		};
 
-		imports = [inputs.luciole.homeModules.default];
-
 		home.packages = with pkgs; [
 			ffmpegthumbnailer # create file explorer thumbnails
 			kdePackages.dolphin # kde file browser
@@ -39,6 +44,8 @@
 			wget2 # cli file downloader
 			yazi # cli file browser
 		];
+
+		imports = [inputs.luciole.homeModules.default];
 
 		# noctalia file browser
 		programs.luciole = {
