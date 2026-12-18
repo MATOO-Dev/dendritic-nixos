@@ -9,8 +9,7 @@
 				kdePackages.xdg-desktop-portal-kde
 			];
 			config = {
-				common.default = ["gnome"];
-				niri."org.freedesktop.impl.portal.FileChooser" = ["kde"];
+				common.default = ["gtk"];
 			};
 		};
 	};

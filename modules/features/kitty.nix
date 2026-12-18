@@ -2,13 +2,14 @@
 	flake.homeModules.kitty = {
 		# fix dolphin attempting to open terminal apps via konsole
 		xdg.configFile."kdeglobals".text = ''
-			[General]
-			TerminalApplication=kitty
-			TerminalService=kitty.desktop
-			# TODO: this should be in theming, figure out a way to split the file definition
-			[UiSettings]
-			ColorScheme=*
-		'';
+      			[General]
+      			TerminalApplication=kitty
+      			TerminalService=kitty.desktop
+      			# TODO: this should be in theming, figure out a way to split the file definition
+      			[UiSettings]
+      			ColorScheme=*
+    '';
+
 		programs.kitty = {
 			enable = true;
 

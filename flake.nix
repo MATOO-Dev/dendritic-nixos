@@ -56,5 +56,8 @@
 
 		# plymouth boot splash screens
 		plymouth-spin.url = "github:DanielTallon/nix-packages";
+
+		# luciole file manager
+		luciole.url = "github:noctalia-dev/luciole";
 	};
 }

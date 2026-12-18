@@ -7,37 +7,39 @@
 		inputs.nixpkgs.lib.nixosSystem {
 			modules = with self.nixosModules;
 				[
-					audio
-					bluetooth
-					bootloader
-					compatibility
-					email
-					extraPackages
-					# fingerprint
-					firewall
-					fonts
-					gaming
-					graphics
-					input
-					kanata
-					kdeconnect
-					kernel
-					locale
-					localsend
-					login
-					matoo
-					networking
-					niri
-					nix
+					audio # audio settings
+					bluetooth # bluetooth settings
+					bootloader # bootloader settings
+					compatibility # run non-nix apps
+					email # email services
+					extraPackages # uncategorized packages
+					files # file browsers and similar
+					# fingerprint # fingerprint scanner
+					firewall # uncategorized firewall ports
+					fonts # fonts
+					gaming # game platforms and games
+					graphics # gpu settings
+					input # keyboard and mouse input
+					kanata # remap keyboard buttons
+					kdeconnect # sync phone
+					kernel # linux itself
+					locale # language, region & unit settings
+					localsend # transfer files locally
+					login # greeter
+					matoo # user settings
+					networking # network settings
+					niri # window manager
+					nix # nix lang settings
 					portals # xdg desktop portals
-					powersave
-					printing
-					snapshots
-					ssh
-					usb
-					virtualization
+					powersave # battery settings
+					printing # printing & scanning
+					recording # screen recording
+					snapshots # file system backups
+					ssh # ssh settings
+					virtualization # host virtual machines
 					# debug
-					flatpak
+					appimage # run appimages
+					flatpak # run flatpaks
 				]
 				++ [
 					self.nixosModules.traveler

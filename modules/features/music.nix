@@ -2,6 +2,11 @@
 	flake.homeModules.music = {pkgs, ...}: {
 		imports = [inputs.spicetify-nix.homeManagerModules.default];
 
+		home.packages = with pkgs; [
+			# amberol # music player
+			# easytag # media metadata editor
+		];
+
 		programs.spicetify = let
 			spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 		in {

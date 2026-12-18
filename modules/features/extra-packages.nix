@@ -11,7 +11,6 @@
 
 	flake.homeModules.extraPackages = {pkgs, ...}: {
 		home.packages = with pkgs; [
-			# amberol # music player
 			anki # flashcards
 			audacity # audio editor
 			unstable.ausweisapp # id verification
@@ -20,31 +19,25 @@
 			blender # 3d modeling
 			# chromium # backup browser, main is firefox
 			drawio # diagram maker
-			# easytag # media metadata editor
 			ente-auth # 2FA code generator
 			ente-desktop # photo backups
 			eog # gnome image viewer
 			evince # gnome pdf viewer
 			ffmpeg # media transcoder
-			ffmpegthumbnailer # create file explorer thumbnails
 			foliate # ebook reader # TODO: consider readest or koreader
 			gimp # image editor
-			# gnome-disk-utility # disk management tool
+			gnome-disk-utility # disk management tool
 			gnome-obfuscate # information censor
 			gnucash # personal finace manager
 			# gnuplot # graph plotting
 			handbrake # ffmpeg frontend
 			identity # media comparer
 			kdePackages.ark # kde zip tool
-			kdePackages.dolphin # file browser
-			kdePackages.filelight # disk usage analyzer
 			kdePackages.kolourpaint # paint scribbles
 			kdePackages.kruler # measuring tool
 			kdePackages.partitionmanager # disk management tool
-			# libreoffice # office suite
 			# masterpdfeditor # pdf editor
 			mission-center # task manager
-			nautilus # file browser
 			numbat # scientific calculation lang
 			unstable.obsidian # note taking tool
 			# onlyoffice-desktopeditors # office suite
@@ -55,15 +48,11 @@
 			pixieditor # image editor
 			proton-authenticator # 2FA code generator
 			proton-pass # password-manager
-			ripgrep # grep through files
 			scrcpy # mirror android to pc
-			# spotify # music app # also consider spicetify
-			tree # print file tree
 			tuxedo # cli todo list manager
 			typst # typst compiler
 			unzip # unzipping from cli
 			xournalpp # pdf annotation tool
-			wget2 # cli file downloader
 			# unstable.windscribe # vpn client, not packaged yet
 		];
 	};

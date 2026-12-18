@@ -36,9 +36,10 @@
 					{title = "LearnOpenGL";}
 					# uni computer graphics projects
 					{title = ".* -  (.* fps)";}
-					# dolphin progress bars
+					# progress bars
 					{title = "Copying.*Dolphin";}
 					{title = "Moving.*Dolphin";}
+					{title = "Loading.*Ark";}
 					# 2FA codes popup
 					{app-id = "proton-authenticator";}
 					# firefox picture in picture
@@ -91,7 +92,7 @@
 					{app-id = "vlc";}
 					{app-id = "mpv";}
 					# discord
-					{app-id = "discord";}
+					# {app-id = "discord";}
 				];
 				default-column-width = {proportion = 1.0;};
 				default-window-height = {proportion = 1.0;};

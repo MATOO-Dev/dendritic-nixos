@@ -34,6 +34,7 @@
 				email # emails
 				extraPackages # packages without any category or configuration
 				fastfetch # display system information
+				files # external usb devices
 				firefox # browser
 				gaming # video games
 				git # version control system
@@ -45,16 +46,15 @@
 				messaging # messaging apps
 				music # music players
 				# neovim # text editor, old config
-				nvim # text editor, new config
 				nix # nix settings
 				noctalia # desktop shell
 				notifications # notification settings
+				nvim # text editor, new config
 				prompt # terminal prompt
 				shells # terminal shells
 				snapshots # btrfs snapshots
 				syncthing # sync data between devices
 				theming # apply themes system-wide
-				usb # external usb devices
 				video # video players & editors
 			];
 		};
