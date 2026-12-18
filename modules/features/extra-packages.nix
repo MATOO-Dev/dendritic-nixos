@@ -47,7 +47,7 @@
 			nautilus # file browser
 			numbat # scientific calculation lang
 			unstable.obsidian # note taking tool
-			# onlyoffice-bin # office suite
+			# onlyoffice-desktopeditors # office suite
 			openfortivpn # vpn client
 			pandoc # document converter
 			pdfarranger # reorder and merge pdfs
