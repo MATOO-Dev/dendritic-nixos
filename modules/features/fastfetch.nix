@@ -59,7 +59,55 @@
 						};
 					};
 					modules = [
-						"break"
+						{
+							type = "custom";
+							format = "{$10}{$11}{$9}{$12}{$8}{$12}{$7}{$12}{$6}{$12}{$5}{$12}{$4}{$12}{$3}{$12}{$2}{$12}{$1}{$13} Software ";
+						}
+						{
+							type = "os";
+							key = "{$10}├   Distro    ";
+							format = "{name} {build-id} ({codename}) {arch}";
+						}
+						{
+							type = "kernel";
+							key = "{$10}├   Kernel    ";
+						}
+						{
+							type = "packages";
+							key = "{$9}├ 󰏖  Packages  ";
+						}
+						{
+							type = "shell";
+							key = "{$8}├   Shell     ";
+						}
+						{
+							type = "terminal";
+							key = "{$7}├   Terminal  ";
+						}
+						{
+							type = "terminalfont";
+							key = "{$6}├ 󰛖  Term Font ";
+						}
+						{
+							type = "de";
+							key = "{$5}├   DE        ";
+						}
+						{
+							type = "lm";
+							key = "{$4}├ 󰧨  Login     ";
+						}
+						{
+							type = "wm";
+							key = "{$3}├   WindowMgr ";
+						}
+						{
+							type = "wmtheme";
+							key = "{$2}├ 󰉼  Theme     ";
+						}
+						{
+							type = "font";
+							key = "{$1}├ 󰛖  Font      ";
+						}
 						{
 							type = "custom";
 							format = "{$1}{$11}{$2}{$12}{$3}{$12}{$4}{$12}{$5}{$12}{$6}{$12}{$7}{$12}{$8}{$12}{$9}{$12}{$10}{$13} Hardware ";
@@ -118,7 +166,7 @@
 						}
 						{
 							type = "disk";
-							key = "{$10}├   NixOS     ";
+							key = "{$10}├   Rootfs    ";
 							folders = ["/"];
 							percent = {
 								"type" = 3; # 3 = number + bar + percentage
@@ -128,62 +176,13 @@
 						}
 						{
 							type = "disk";
-							key = "{$10}└   Home      ";
-							folders = ["/home"];
+							key = "{$10}└   Games     ";
+							folders = ["/home/matoo/Games"];
 							percent = {
 								"type" = 3; # 3 = number + bar + percentage
 								"green" = 30; # <30% = green
 								"yellow" = 70; # 30-70% = yellow; >70% = red
 							};
-						}
-						{
-							type = "custom";
-							format = "{$10}{$11}{$9}{$12}{$8}{$12}{$7}{$12}{$6}{$12}{$5}{$12}{$4}{$12}{$3}{$12}{$2}{$12}{$1}{$13} Software ";
-						}
-						{
-							type = "os";
-							key = "{$10}├   Distro    ";
-							format = "{name} {build-id} ({codename}) {arch}";
-						}
-						{
-							type = "kernel";
-							key = "{$10}├   Kernel    ";
-						}
-						{
-							type = "packages";
-							key = "{$9}├ 󰏖  Packages  ";
-						}
-						{
-							type = "shell";
-							key = "{$8}├   Shell     ";
-						}
-						{
-							type = "terminal";
-							key = "{$7}├   Terminal  ";
-						}
-						{
-							type = "terminalfont";
-							key = "{$6}├ 󰛖  Term Font ";
-						}
-						{
-							type = "de";
-							key = "{$5}├   DE        ";
-						}
-						{
-							type = "lm";
-							key = "{$4}├ 󰧨  Login     ";
-						}
-						{
-							type = "wm";
-							key = "{$3}├   WindowMgr ";
-						}
-						{
-							type = "wmtheme";
-							key = "{$2}├ 󰉼  Theme     ";
-						}
-						{
-							type = "font";
-							key = "{$1}├ 󰛖  Font      ";
 						}
 						{
 							type = "custom";
