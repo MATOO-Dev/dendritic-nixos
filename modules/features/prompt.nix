@@ -8,11 +8,13 @@
 			settings = {
 				add_newline = true;
 				scan_timeout = 10;
+				line_break = true;
 
 				palette = "rosepine";
 
 				palettes.rosepine = {
 					theme01 = "#1f1d2e";
+					theme02 = "#e0e2d1";
 					theme08 = "#eb6f92";
 					theme09 = "#f6c177";
 					theme0a = "#ebbcba";
@@ -28,6 +30,7 @@
 						"$directory"
 						"[](bg:theme0b fg:theme0a)"
 						"$git_branch"
+						"$nix_shell"
 						"[](bg:theme0c fg:theme0b)"
 						"$git_status"
 						"[](fg:theme0c)"
@@ -54,7 +57,7 @@
 				directory = {
 					disabled = false;
 					format = "[ $path ](bg:theme0a fg:theme01)";
-					truncation_length = 1;
+					truncation_length = 2;
 					truncation_symbol = "../";
 					substitutions = {
 						"~" = " ";
@@ -69,18 +72,18 @@
 				git_branch = {
 					disabled = false;
 					symbol = "";
-					format = "[ $symbol $branch ](bg:theme0b fg:theme01)";
+					format = "[ $symbol$branch ](bg:theme0b fg:theme02)";
 				};
 
 				git_status = {
 					disabled = false;
-					ahead = " 󰁝$count ";
+					ahead = " 󰁝🡅$count ";
 					behind = " 󰁅$count ";
 					untracked = " ?$count ";
-					modified = " !$count ";
+					modified = " ~$count ";
 					staged = " +$count ";
 					renamed = " 󰄾$count ";
-					deleted = " x$count ";
+					deleted = " ⨯$count ";
 					format = "[$all_status$ahead$behind](bg:theme0c fg:theme01)";
 				};
 
@@ -97,6 +100,12 @@
 					show_notifications = false;
 					min_time_to_notify = 60000;
 					# style = "bold yellow";
+				};
+
+				nix_shell = {
+					disabled = false;
+					format = "[$symbol ](bg:theme0b fg:theme02)";
+					symbol = " ";
 				};
 			};
 		};
