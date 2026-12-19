@@ -29,14 +29,21 @@
 			# 	];
 			# };
 			"Mod+R" = _: {
-				props.hotkey-overlay-title = "Run app launcher: noctalia";
+				props.hotkey-overlay-title = "Run app launcher: vicinae";
 				content.spawn = [
-					"${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia}"
-					"msg"
-					"panel-toggle"
-					"launcher"
+					"${lib.getExe pkgs.vicinae}"
+					"toggle"
 				];
 			};
+			# "Mod+R" = _: {
+			# 	props.hotkey-overlay-title = "Run app launcher: noctalia";
+			# 	content.spawn = [
+			# 		"${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia}"
+			# 		"msg"
+			# 		"panel-toggle"
+			# 		"launcher"
+			# 	];
+			# };
 			"Mod+N" = _: {
 				props.hotkey-overlay-title = "Open file manager: luciole";
 				content.spawn = lib.getExe inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;

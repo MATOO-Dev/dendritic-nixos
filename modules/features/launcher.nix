@@ -1,7 +1,11 @@
 {
 	flake.homeModules.launcher = {lib, ...}: {
 		programs.vicinae = {
-			enable = false;
+			enable = true;
+			systemd = {
+				enable = true;
+				autoStart = true;
+			};
 			settings = {
 				favorites = [];
 				fallbacks = [];
