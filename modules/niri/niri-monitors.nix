@@ -11,7 +11,7 @@
 				};
 				variable-refresh-rate = _: {};
 				focus-at-startup = _: {};
-				hot-corners = _: {off = _: {};};
+				hot-corners = {off = _: {};};
 			};
 
 			"DP-3" = {
@@ -26,7 +26,7 @@
 					props.y = 0;
 				};
 				variable-refresh-rate = _: {};
-				hot-corners = _: {off = _: {};};
+				hot-corners = {off = _: {};};
 			};
 
 			"eDP-1" = {
@@ -37,7 +37,7 @@
 					props.y = 0;
 				};
 				variable-refresh-rate = _: {};
-				hot-corners = _: {off = _: {};};
+				hot-corners = {off = _: {};};
 			};
 
 			"DP-4" = {
@@ -50,7 +50,7 @@
 					props.y = -1080;
 				};
 				variable-refresh-rate = _: {};
-				hot-corners = _: {off = _: {};};
+				hot-corners = {off = _: {};};
 			};
 		};
 	};
