@@ -26,6 +26,18 @@
 	};
 
 	flake.homeModules.files = {pkgs, ...}: {
+		xdg.userDirs.enable = true; # show correct icons for default xdg directories
+
+		# additional icons
+		gtk.iconTheme = {
+			name = "MoreWaita";
+			package = pkgs.morewaita-icon-theme;
+		};
+
+		gtk.gtk3.extraConfig = {
+			"gtk-dialogs-use-header" = true;
+		};
+
 		# mount daemon
 		services.udiskie = {
 			enable = true;
