@@ -50,9 +50,9 @@
 				noctalia # desktop shell
 				notifications # notification settings
 				nvim # text editor, new config
-				prompt # terminal prompt
 				shells # terminal shells
 				snapshots # btrfs snapshots
+				starship # terminal prompt
 				syncthing # sync data between devices
 				theming # apply themes system-wide
 				video # video players & editors

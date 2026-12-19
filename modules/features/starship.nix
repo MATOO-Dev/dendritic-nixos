@@ -1,5 +1,5 @@
 {
-	flake.homeModules.prompt = {lib, ...}: {
+	flake.homeModules.starship = {lib, ...}: {
 		programs.starship = {
 			enable = true;
 			enableBashIntegration = false;
@@ -57,14 +57,13 @@
 				directory = {
 					disabled = false;
 					format = "[ $path ](bg:theme0a fg:theme01)";
-					truncation_length = 3;
+					truncation_length = 2;
 					truncation_symbol = "../";
 					home_symbol = " ";
 					substitutions = {
 						"Downloads" = "  ";
 						"Documents" = " 󰈙 ";
 						"Repos" = "  ";
-						"Dotfiles" = "  ";
 						"Rust" = "  ";
 						"dendritic-nixos" = "  ";
 					};
@@ -78,14 +77,14 @@
 
 				git_status = {
 					disabled = false;
-					ahead = " 󰁝$count";
-					behind = " 󰁅$count";
-					untracked = " ?$count";
-					modified = " ~$count";
-					staged = " +$count";
-					renamed = " 󰄾$count";
-					deleted = " ⨯$count";
-					format = "[$all_status$ahead$behind ](bg:theme0c fg:theme01)";
+					ahead = "󰁝$count ";
+					behind = "󰁅$count ";
+					untracked = "?$count ";
+					modified = "~$count ";
+					staged = "+$count ";
+					renamed = "󰄾$count ";
+					deleted = "⨯$count ";
+					format = "[ $ahead$behind$staged$modified$untracked$renamed$deleted](bg:theme0c fg:theme01)";
 				};
 
 				time = {
