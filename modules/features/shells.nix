@@ -8,7 +8,6 @@ let
 		rm = "rmtrash";
 		rmdir = "rmdirtrash";
 		gitreset = "git reset --hard origin/main";
-		"nh all switch" = "nh home switch && nh os switch";
 	};
 in {
 	flake.homeModules.shells = {pkgs, ...}: {

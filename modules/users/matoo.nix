@@ -7,8 +7,8 @@
 		users.users.matoo = {
 			isNormalUser = true;
 			description = "MATOO";
-			shell = pkgs.zsh;
-			# shell = pkgs.fish;
+			# shell = pkgs.zsh;
+			shell = pkgs.fish;
 			extraGroups = [
 				"networkmanager"
 				"wheel"
