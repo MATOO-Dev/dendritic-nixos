@@ -13,17 +13,17 @@
 					runtimeInputs = with pkgs; [findutils ripgrep];
 					# TODO: fix this so it finds all desktop files in all locations
 					text = ''
-						# global packages
-						# find /run/current-system/sw/share/applications | rg -i "$1"
-						# user packages
-						# find /etc/profiles/per-user/"$(id -n -u)"/share/applications | rg -i "$1"
-						# home manager packages
-						find ~/.nix-profile/share/applications | rg -i "$1"
-						# global flatpaks
-						# find /var/lib/flatpak/exports/share/applications | rg -i "$1"
-						# user flatpaks
-						# find ~/.local/share/flatpak/exports/share/applications | rg -i "$1"
-					'';
+                        # global packages
+                        # find /run/current-system/sw/share/applications | rg -i "$1"
+                        # user packages
+                        # find /etc/profiles/per-user/"$(id -n -u)"/share/applications | rg -i "$1"
+                        # home manager packages
+            			find ~/.nix-profile/share/applications | rg -i "$1"
+                        # global flatpaks
+                        # find /var/lib/flatpak/exports/share/applications | rg -i "$1"
+                        # user flatpaks
+                        # find ~/.local/share/flatpak/exports/share/applications | rg -i "$1"
+          '';
 				})
 		];
 
@@ -44,6 +44,7 @@
 				"image/svg+xml" = "org.gnome.eog.desktop";
 				"image/webp" = "org.gnome.eog.desktop";
 				"image/x-xcf" = "gimp.desktop";
+				"inode/directory" = "dev.noctalia.luciole.desktop";
 				"text/html" = "firefox.desktop";
 				"text/markdown" = "nvim.desktop";
 				"text/plain" = "nvim.desktop";
