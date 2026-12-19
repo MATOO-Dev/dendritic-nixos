@@ -68,6 +68,8 @@
 					grid_icon_size = 192; # big chonccy icons for nice previews
 					show_size_caption = true;
 					show_preview = false;
+					sort_by = "modified";
+					sort_descending = true;
 					# list columns
 					expandable_folders = true; # TODO: re-evaluate
 					# thumbnails
