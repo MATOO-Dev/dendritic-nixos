@@ -47,14 +47,14 @@
 		};
 
 		home.packages = with pkgs; [
-			ffmpegthumbnailer # create file explorer thumbnails
-			kdePackages.dolphin # kde file browser
-			kdePackages.filelight # disk usage analyzer
-			nautilus # gnome file browser
+			# ffmpegthumbnailer # create file explorer thumbnails
+			# kdePackages.dolphin # kde file browser
+			# kdePackages.filelight # disk usage analyzer
+			# nautilus # gnome file browser
 			ripgrep # grep through files
 			tree # print file tree
 			wget2 # cli file downloader
-			yazi # cli file browser
+			# yazi # cli file browser
 		];
 
 		imports = [inputs.luciole.homeModules.default];
