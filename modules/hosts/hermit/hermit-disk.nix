@@ -1,9 +1,5 @@
 {inputs, ...}: let
-	# uuid only applies to partitions, but disko creates the partitions
-	# use disk hardware id rather than uuid, and double check before installing
-	primary_disk_path = "/dev/disk/by-id/nvme-WD_BLACK_SN850X_2000GB_22450T801857";
-	secondary_disk_path = "/dev/disk/by-id/nvme-WD_BLACK_SN850X_2000GB_22451U801573";
-	# tertiary_disk_path = "/dev/disk/by-id/ata-Samsung_SSD_860_EVO_1TB_S3Z9NB0K916417Y";
+	primary_disk_path = "/dev/vda";
 	mount_options = [
 		"compress=zstd:3" # automatic file compression if possible
 		"discard=async" # stagger discards to improve i/o
@@ -12,20 +8,21 @@
 		"ssd" # ssd-specific optimizations
 	];
 in {
-	flake.diskoConfigurations.desktop = {
+	flake.diskoConfigurations.hermit = {
 		imports = [
-			inputs.disko.nixosModules.default
+			inputs.disko.nixosModules.disko
 		];
 
 		disko.devices = {
 			disk = {
 				primary = {
 					type = "disk";
+					# fix for out of space error that happens only in VMs
+					imageSize = "25G";
 					device = primary_disk_path;
 					content = {
 						type = "gpt";
 						partitions = {
-							# esp = efi system partition
 							esp = {
 								name = "ESP";
 								size = "1G";
@@ -38,7 +35,7 @@ in {
 								};
 							};
 							encrypedSwap = {
-								size = "8G";
+								size = "1G";
 								content = {
 									type = "swap";
 									# mutually exclusive with resumeDevice
@@ -56,13 +53,6 @@ in {
 										# see which parts & how much of the disk is used
 										allowDiscards = true;
 									};
-									# TODO: make a full backup & enroll yubikey
-									# will probably require reinstall
-									# enroll yubikey
-									# enrollFido2 = true;
-									# automatic random recovery key for yubikey
-									# will be displayed as QR code to save
-									# enrollRecovery = true;
 									content = {
 										type = "btrfs";
 										extraArgs = ["-f"];
@@ -83,8 +73,8 @@ in {
 												mountpoint = "/var/log";
 												mountOptions = mount_options;
 											};
-											"@snapshots" = {
-												mountpoint = "/.snapshots";
+											"@var_lib" = {
+												mountpoint = "/var/lib";
 												mountOptions = mount_options;
 											};
 											"@tmp" = {
@@ -98,70 +88,6 @@ in {
 						};
 					};
 				};
-				secondary = {
-					type = "disk";
-					device = secondary_disk_path;
-					content = {
-						type = "gpt";
-						partitions = {
-							luks = {
-								size = "100%";
-								content = {
-									type = "luks";
-									name = "cryptsecond";
-									settings = {
-										allowDiscards = true;
-										keyFile = "/tmp/secret.key";
-									};
-									content = {
-										type = "btrfs";
-										extraArgs = ["-f"];
-										subvolumes = {
-											"@games" = {
-												mountpoint = "/home/matoo/Games";
-												mountOptions = mount_options ++ ["exec"];
-											};
-										};
-										postCreateHook = ''
-											chown matoo:users /mnt/home/matoo/Games
-										'';
-									};
-								};
-							};
-						};
-					};
-				};
-				# currently used for windows dual boot
-				# havent used that in months though, might switch it over
-				# tertiary = {
-				#     type = "disk";
-				#     device = tertiary_disk_path;
-				#     content = {
-				#         type = "gpt";
-				#         partitions = {
-				#             luks = {
-				#                 size = "100%";
-				#                 content = {
-				#                     type = "luks";
-				#                     name = "cryptthird";
-				#                     settings = {
-				#                         allowDiscards = true;
-				#                     };
-				#                     content = {
-				#                         type = "btrfs";
-				#                         extraArgs = [ "-f" ];
-				#                         subvolumes = {
-				#                             "@backups" = {
-				#                                 mountpoint = "/home/matoo/Backups";
-				#                                 mountOptions = mount_options;
-				#                             };
-				#                         };
-				#                     };
-				#                 };
-				#             };
-				#         };
-				#     };
-				# };
 			};
 		};
 	};
