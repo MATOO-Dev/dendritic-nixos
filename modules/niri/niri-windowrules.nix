@@ -40,8 +40,6 @@
 					{title = "Copying.*Dolphin";}
 					{title = "Moving.*Dolphin";}
 					{title = "Loading.*Ark";}
-					# 2FA codes popup
-					{app-id = "proton-authenticator";}
 					# firefox picture in picture
 					{
 						app-id = "firefox";

@@ -46,7 +46,6 @@
 			pdfarranger # reorder and merge pdfs
 			pdfpc # pdf presentation presenter
 			pixieditor # image editor
-			proton-authenticator # 2FA code generator
 			proton-pass # password-manager
 			scrcpy # mirror android to pc
 			tuxedo # cli todo list manager
