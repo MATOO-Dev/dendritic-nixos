@@ -11,9 +11,8 @@
 		imports = [inputs.nixcord.homeModules.nixcord];
 		programs.nixcord = {
 			enable = true;
-			discord.package = pkgs.discord;
-			discord.vencord.enable = true;
 			vesktop.enable = false;
+			discord.electron.enable = true;
 			config = {
 				autoUpdate = false;
 				autoUpdateNotification = false;
