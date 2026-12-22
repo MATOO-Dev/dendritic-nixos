@@ -1,38 +1,33 @@
 {
-    flake.nixosModules.caddy = {config, ...}: {
-        containers.caddy = {
-            # these are all example values from the nixos wiki
-            autoStart = true;
-            privateNetwork = true;
-            hostAddress = "192.168.100.1";
+    flake.nixosModules.caddy = {
+        pkgs,
+        config,
+        mkDomain,
+        mkContainer,
+        ...
+    }: {
+        server.reverseProxies.caddy = {
+            subdomain = "";
             localAddress = "192.168.100.2";
-            # forwardPorts = [
-            #     {
-            #         hostPort = 80;
-            #         containerPort = 80;
-            #         protocol = "tcp";
-            #     }
-            #     {
-            #         hostPort = 443;
-            #         containerPort = 443;
-            #         protocol = "tcp";
-            #     }
-            # ];
+            hostAddress = "192.168.100.1";
+            proxyPort = 443;
+            extraPorts = {http = 80;};
+        };
 
-            config = {
-                pkgs,
-                lib,
-                ...
-            }: {
-                system.stateVersion = "26.11";
-                services.resolved.enable = true;
-                networking.useHostResolvConf = lib.mkForce false;
-                networking.firewall.allowedTCPPorts = [80 443];
-
-                services.caddy = {
-                    enable = true;
-                    virtualHosts."git.test".extraConfig = ''reverse_proxy http://192.168.101.2:3000'';
-                };
+        containers.caddy = mkContainer config.server.reverseProxies.caddy {
+            services.caddy = {
+                enable = true;
+                # map each proxy entry to virutalHosts.hostname.extraConfig = reverse_proxy upstream:port
+                virtualHosts =
+                    pkgs.lib.mapAttrs' (
+                        _: proxy: {
+                            name = mkDomain proxy.subdomain;
+                            value.extraConfig = ''
+                                reverse_proxy ${proxy.localAddress}:${toString proxy.proxyPort}
+                            '';
+                        }
+                    )
+                    config.server.reverseProxies;
             };
         };
     };

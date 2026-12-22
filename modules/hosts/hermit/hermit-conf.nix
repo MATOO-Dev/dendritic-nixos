@@ -7,6 +7,7 @@
     flake.nixosConfigurations.hermit = inputs.nixpkgs.lib.nixosSystem {
         modules = with self.nixosModules;
             [
+                admin
                 bootloader
                 extraPackages
                 fonts
@@ -15,13 +16,15 @@
                 kernel
                 locale
                 login
-                matoo
                 networking
                 nix
                 niri
                 ##################
-                forgejo
+                server
                 caddy
+                githost
+                # immich
+                # forgejo
             ]
             ++ [
                 # TODO: name
@@ -46,6 +49,9 @@
             firefox
             kitty
         ];
+        networking.hosts = {
+            "192.168.100.2" = ["git.local"];
+        };
 
         # hardware config
         # this is just a regular vm hardware config for now
