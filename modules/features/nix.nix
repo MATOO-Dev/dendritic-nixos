@@ -36,7 +36,7 @@
 				text = let
 					alejandraConfig =
 						pkgs.writers.writeTOML "alejandra.toml" {
-							indentation = "Tabs";
+							indentation = "FourSpaces";
 						};
 				in ''alejandra --experimental-config ${alejandraConfig} "$@"'';
 			};
