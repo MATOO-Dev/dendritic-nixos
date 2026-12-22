@@ -17,10 +17,10 @@
 				system.stateVersion = "26.11";
 				services.resolved.enable = true;
 				networking.useHostResolvConf = lib.mkForce false;
-				networking.firewall.allowedTCPPorts = [3000]; # TODO: change port to match service
+				networking.firewall.allowedTCPPorts = [0815]; # TODO: change port to match service
 
-				services.forgejo = {
-					enable = true;
+				services.foo = {
+					enable = false;
 				};
 			};
 		};
