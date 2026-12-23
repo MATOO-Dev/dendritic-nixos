@@ -28,10 +28,11 @@
                             name = mkDomain proxy.subdomain;
                             # TODO: check forward-auth shoud really be http instead of https
                             value.extraConfig = ''
+                                tls internal
                                 reverse_proxy ${proxy.localAddress}:${toString proxy.ports.primary}
                             '';
                             # forward_auth authelia:${auth.ports.primary} {
-                            # 	http://${auth.localAddress}:${auth.ports.primary}/api/authz/forward-auth
+                            # 	https://${auth.localAddress}:${auth.ports.primary}/api/authz/forward-auth
                             # 	copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
                             # }
                         }

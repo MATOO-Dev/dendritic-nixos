@@ -39,9 +39,8 @@
 
         # helper functions
         config._module.args = {
-            # TODO: once i have a proper domain rather than local debug, remove http:// so i use https
             # build a full subdomain.domain specification
-            mkDomain = subdomain: "http://${subdomain}.${config.server.domain}";
+            mkDomain = subdomain: "${subdomain}.${config.server.domain}";
 
             # turn a proxy definition + service definition into a container definition
             mkContainer = proxy: serviceConfig: {

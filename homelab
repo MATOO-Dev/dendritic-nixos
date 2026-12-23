@@ -1,0 +1,56 @@
+===============================================
+short-term
+===============================================
+ad blocking			pihole
+ebooks				calibre-server + calibre-web
+file sync			syncthing (no seperate instances for different users!)
+files				nextcloud
+git					forgejo (also consider tangled)
+passwords 			vaultwarden
+photos				immich
+ssh					nixos
+SSO					authelia
+===============================================
+mid-term
+===============================================
+backups				restic? borgbackup?
+excalidraw			excaliself
+letters				paperless-ngx
+music				navidrome
+pdf editing			stirling
+server dashboard	homepage
+===============================================
+long-term
+===============================================
+accounting			gnucash + custom wrapper? ezbookkeeping? actualbudget?
+blocking			fail2ban (bans IPs after repeated login fails)
+game server			depends on the game
+media library		jellyfin or plex
+messaging			fluxer + matrix
+pastebin			microbin
+uptime monitor		uptime kuma
+website				wordpress (would require imprint, skip it)
+===============================================
+networking
+===============================================
+reverse proxy		caddy
+mesh network		netbird (can use for additional reverse proxy layer)
+dyndns				ddclient or fritzbox
+domain				porkbun 13, njal.la 30 ionos 24
+===============================================
+setup
+===============================================
+isolation			nixos container
+services			nixos services
+host os				nixos
+deployment			nixos --target-host or deploy-rs (has autorollback)
+===============================================
+devices
+===============================================
+laptop				traveler
+homeserver			hermit?
+virt machine		virtuoso
+work computer		labourer
+desktop/main		???
+off-site backup		???
+raspberry pi		???
