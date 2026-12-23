@@ -5,13 +5,17 @@
         mkDomain,
         mkContainer,
         ...
-    }: {
+    }: let
+        # auth = config.server.reverseProxies.authelia;
+    in {
+        # i think this might build reverse proxy from caddy to itself. might break things
+        # if it ever breaks, define this one container manually instead
         server.reverseProxies.caddy = {
             subdomain = "";
-            localAddress = "192.168.100.2";
-            hostAddress = "192.168.100.1";
-            proxyPort = 443;
-            extraPorts = {http = 80;};
+            hostAddress = "10.0.0.1";
+            localAddress = "10.0.0.2";
+            ports.primary = 443;
+            ports.tcp.http = 80;
         };
 
         containers.caddy = mkContainer config.server.reverseProxies.caddy {
@@ -22,9 +26,14 @@
                     pkgs.lib.mapAttrs' (
                         _: proxy: {
                             name = mkDomain proxy.subdomain;
+                            # TODO: check forward-auth shoud really be http instead of https
                             value.extraConfig = ''
-                                reverse_proxy ${proxy.localAddress}:${toString proxy.proxyPort}
+                                reverse_proxy ${proxy.localAddress}:${toString proxy.ports.primary}
                             '';
+                            # forward_auth authelia:${auth.ports.primary} {
+                            # 	http://${auth.localAddress}:${auth.ports.primary}/api/authz/forward-auth
+                            # 	copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
+                            # }
                         }
                     )
                     config.server.reverseProxies;

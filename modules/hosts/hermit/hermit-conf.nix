@@ -22,9 +22,9 @@
                 ##################
                 server
                 caddy
-                githost
-                # immich
-                # forgejo
+                immich
+                forgejo
+                # authelia
             ]
             ++ [
                 # TODO: name
@@ -49,9 +49,7 @@
             firefox
             kitty
         ];
-        networking.hosts = {
-            "192.168.100.2" = ["git.local"];
-        };
+        networking.hosts."10.0.0.2" = ["auth.test" "git.test" "photos.test"];
 
         # hardware config
         # this is just a regular vm hardware config for now

@@ -5,15 +5,16 @@
         ...
     }: {
         server.reverseProxies.immich = {
-            subdomain = "immich";
-            localAddress = "192.168.101.2";
-            hostAddress = "192.168.101.1";
-            proxyPort = 2283;
+            subdomain = "photos";
+            hostAddress = "10.0.0.1";
+            localAddress = "10.0.0.6";
+            ports.primary = 2283;
         };
 
         containers.immich = mkContainer config.server.reverseProxies.immich {
             services.immich = {
                 enable = true;
+                host = config.server.reverseProxies.immich.localAddress;
                 # extra config here
             };
         };

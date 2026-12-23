@@ -1,18 +1,20 @@
 {
-    flake.nixosModules.servicetemplate = {
+    flake.nixosModules.SERVICETEMPLATE = {
         config,
         mkContainer,
         ...
     }: {
-        server.reverseProxies.template = {
-            subdomain = "template";
+        server.reverseProxies.TEMPLATE = {
+            subdomain = "TEMPLATE";
             hostAddress = "10.0.0.1";
             localAddress = "10.0.0.n";
-            proxyPort = 404;
+            ports.primary = 404;
+            ports.tcp.foo = 404;
+            ports.udp.bar = 404;
         };
 
-        containers.template = mkContainer config.server.reverseProxies.template {
-            services.template = {
+        containers.TEMPLATE = mkContainer config.server.reverseProxies.TEMPLATE {
+            services.TEMPLATE = {
                 enable = true;
                 # todo: more config for template service
             };

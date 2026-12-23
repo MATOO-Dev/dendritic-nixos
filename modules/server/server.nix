@@ -8,7 +8,7 @@
         options.server.domain = lib.mkOption {
             type = lib.types.str;
             example = "example.com";
-            default = "local";
+            default = "test";
         };
 
         # reusable reverse proxy definition
@@ -18,10 +18,20 @@
                     subdomain = lib.mkOption {type = lib.types.str;};
                     localAddress = lib.mkOption {type = lib.types.str;};
                     hostAddress = lib.mkOption {type = lib.types.str;};
-                    proxyPort = lib.mkOption {type = lib.types.port;};
-                    extraPorts = lib.mkOption {
-                        default = {};
-                        type = lib.types.attrsOf lib.types.port;
+                    ports = lib.mkOption {
+                        type = lib.types.submodule {
+                            # primary is assumed to be tcp. if udp is ever a primary port, add an identifying fied
+                            # in that case, also adjust the mkContainer helper to put primary in the correct set
+                            options.primary = lib.mkOption {type = lib.types.port;};
+                            options.tcp = lib.mkOption {
+                                default = {};
+                                type = lib.types.attrsOf lib.types.port;
+                            };
+                            options.udp = lib.mkOption {
+                                default = {};
+                                type = lib.types.attrsOf lib.types.port;
+                            };
+                        };
                     };
                 };
             });
@@ -29,6 +39,7 @@
 
         # helper functions
         config._module.args = {
+            # TODO: once i have a proper domain rather than local debug, remove http:// so i use https
             # build a full subdomain.domain specification
             mkDomain = subdomain: "http://${subdomain}.${config.server.domain}";
 
@@ -43,7 +54,8 @@
                     system.stateVersion = "26.11";
                     services.resolved.enable = true;
                     networking.useHostResolvConf = lib.mkForce false;
-                    networking.firewall.allowedTCPPorts = [proxy.proxyPort] ++ builtins.attrValues (proxy.extraPorts or {});
+                    networking.firewall.allowedTCPPorts = [proxy.ports.primary] ++ builtins.attrValues (proxy.ports.tcp or {});
+                    networking.firewall.allowedUDPPorts = builtins.attrValues proxy.ports.udp;
 
                     imports = [serviceConfig];
                 };
