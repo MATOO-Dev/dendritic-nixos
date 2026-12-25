@@ -1,56 +1,60 @@
-===============================================
-short-term
-===============================================
-ad blocking			pihole
-ebooks				calibre-server + calibre-web
-file sync			syncthing (no seperate instances for different users!)
-files				nextcloud
-git					forgejo (also consider tangled)
-passwords 			vaultwarden
-photos				immich
-ssh					nixos
-SSO					authelia
-===============================================
-mid-term
-===============================================
-backups				restic? borgbackup?
-excalidraw			excaliself
-letters				paperless-ngx
-music				navidrome
-pdf editing			stirling
-server dashboard	homepage
-===============================================
-long-term
-===============================================
-accounting			gnucash + custom wrapper? ezbookkeeping? actualbudget?
-blocking			fail2ban (bans IPs after repeated login fails)
-game server			depends on the game
-media library		jellyfin or plex
-messaging			fluxer + matrix
-pastebin			microbin
-uptime monitor		uptime kuma
-website				wordpress (would require imprint, skip it)
-===============================================
-networking
-===============================================
-reverse proxy		caddy
-mesh network		netbird (can use for additional reverse proxy layer)
-dyndns				ddclient or fritzbox
-domain				porkbun 13, njal.la 30 ionos 24
-===============================================
-setup
-===============================================
-isolation			nixos container
-services			nixos services
-host os				nixos
-deployment			nixos --target-host or deploy-rs (has autorollback)
-===============================================
-devices
-===============================================
-laptop				traveler
-homeserver			hermit?
-virt machine		virtuoso
-work computer		labourer
-desktop/main		???
-off-site backup		???
-raspberry pi		???
+==========================================================================================
+===============             ✓ = working and fully configured               ===============
+==========================================================================================
+==========================================================================================
+===============             ~ = working, not or partially configured       ===============
+==========================================================================================
+~ | git						forgejo
+~ | passwords 				vaultwarden
+~ | photos					immich
+==========================================================================================
+===============             ✗ = not started or not working yet             ===============
+==========================================================================================
+✗ | SSO						authelia
+✗ | accounting				actualbudget or firefly iii
+✗ | ad blocking				pihole or adguard home
+✗ | backups					restic? borgbackup? checkhealth.io ping?
+✗ | blocking				fail2ban (bans IPs after repeated login fails)
+✗ | ebooks					calibre-server + calibre-web
+✗ | excalidraw				excaliself? 
+✗ | file sync				syncthing (no seperate instances for different users!)
+✗ | files					copyparty (3rd party repo)
+✗ | game server				depends on the game
+✗ | git alt					tangled
+✗ | letters					paperless-ngx
+✗ | messaging				fluxer + matrix
+✗ | music					navidrome
+✗ | pastebin				microbin
+✗ | pdf editing				stirling
+✗ | server dashboard		glance
+✗ | ssh						nixos
+✗ | translations			libretranslate
+✗ | uptime monitor			uptime kuma
+==========================================================================================
+===============             skip or reconsider later                       ===============
+==========================================================================================
+✗ | media library			jellyfin or plex (dont have that many dvds, not worth it)
+✗ | website/blog			wordpress (would require imprint, dont want that public)
+==========================================================================================
+===============             networking                                     ===============
+==========================================================================================
+~ | reverse proxy			caddy
+✗ | domain					porkbun 13, njal.la 30 ionos 24
+✗ | dyndns					ddclient or fritzbox
+✗ | mesh network			netbird (can maybe use for additional reverse proxy layer?)
+==========================================================================================
+===============             setup                                          ===============
+==========================================================================================
+✓ | host os					nixos
+✓ | isolation				nixos container
+✓ | services				nixos services
+✗ | deployment				nixos --target-host or deploy-rs (has autorollback)
+==========================================================================================
+===============             hostnames                                      ===============
+==========================================================================================
+✓ | desktop/main			???
+✓ | laptop					traveler
+✓ | virt machine			virtuoso
+~ | homeserver				hermit
+✗ | work computer			labourer
+✗ | off-site backup			warden?
