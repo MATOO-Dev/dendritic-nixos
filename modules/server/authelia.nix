@@ -7,8 +7,8 @@
     }: {
         server.reverseProxies.authelia = {
             subdomain = "auth";
-            hostAddress = "10.0.0.1";
-            localAddress = "10.0.0.3";
+            hostAddressSuffix = "1";
+            localAddressSuffix = "3";
             ports.primary = 9091;
         };
 
@@ -21,7 +21,7 @@
         containers.authelia = let
             proxy = config.server.reverseProxies.authelia;
         in
-            mkContainer config.server.reverseProxies.authelia {
+            mkContainer proxy {
                 services.authelia.instances.main = {
                     enable = true;
 
@@ -40,17 +40,18 @@
                         session.cookies = [
                             {
                                 domain = config.server.domain;
-                                authelia_url = mkDomain proxy.subdomain;
+                                authelia_url = mkDomain proxy;
                                 default_redirection_url = config.server.domain;
                             }
                         ];
                     };
 
+                    # examples
                     # access_control = {
                     #     default_policy = "deny";
                     #     rules = [
                     #         {
-                    #             domain = [mkDomain proxy.subdomain];
+                    #             domain = [mkDomain proxy];
                     #             policy = "bypass";
                     #         }
                     #         {

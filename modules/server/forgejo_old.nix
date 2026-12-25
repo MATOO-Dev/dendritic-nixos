@@ -39,7 +39,7 @@
     #                 settings = {
     #                     server = {
     #                         DOMAIN = config.server.domain;
-    #                         ROOT_URL = mkDomain proxy.subdomain;
+    #                         ROOT_URL = mkDomain proxy;
     #                         HTTP_PORT = proxy.port;
     #                         SSH_PORT = proxy.extraPorts.ssh;
     #                     };
@@ -58,7 +58,7 @@
     #             #     settings = {
     #             #         server = {
     #             #             DOMAIN = config.server.domain;
-    #             #             ROOT_URL = mkDomain proxy.subdomain;
+    #             #             ROOT_URL = mkDomain proxy;
     #             #             HTTP_PORT = proxy.port;
     #             #             SSH_PORT = proxy.extraPorts.ssh;
     #             #         };

@@ -26,6 +26,7 @@
 ✗ | music					navidrome
 ✗ | pastebin				microbin
 ✗ | pdf editing				stirling
+✗ | secrets					SOPS
 ✗ | server dashboard		glance
 ✗ | ssh						nixos
 ✗ | translations			libretranslate

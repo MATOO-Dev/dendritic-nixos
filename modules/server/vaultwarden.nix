@@ -2,13 +2,13 @@
     flake.nixosModules.vaultwarden = {
         config,
         mkContainer,
-        mkDomain,
+        mkDomainNoHttps,
         ...
     }: {
         server.reverseProxies.vaultwarden = {
             subdomain = "pass";
-            hostAddress = "10.0.0.1";
-            localAddress = "10.0.0.4";
+            hostAddressSuffix = "1";
+            localAddressSuffix = "5";
             ports.primary = 8222;
         };
 
@@ -18,9 +18,10 @@
             mkContainer proxy {
                 services.vaultwarden = {
                     enable = true;
-                    domain = mkDomain proxy.subdomain;
+                    # vaultwarden already prepends https, set the domain without https
+                    domain = mkDomainNoHttps proxy;
                     config = {
-                        ROCKET_ADDRESS = proxy.localAddress;
+                        ROCKET_ADDRESS = "10.0.0.5";
                         ROCKET_PORT = proxy.ports.primary;
                     };
                 };

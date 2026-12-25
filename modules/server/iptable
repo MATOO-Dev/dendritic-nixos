@@ -1,6 +1,7 @@
 10.0.0.1 -> host container
 10.0.0.2 -> caddy
 10.0.0.3 -> authelia
-10.0.0.4 -> vaultwarden
-10.0.0.5 -> forgejo
-10.0.0.6 -> immich
+10.0.0.4 -> glance
+10.0.0.5 -> vaultwarden
+10.0.0.6 -> forgejo
+10.0.0.7 -> immich

@@ -6,15 +6,18 @@
     }: {
         server.reverseProxies.forgejo = {
             subdomain = "git";
-            hostAddress = "10.0.0.1";
-            localAddress = "10.0.0.5";
+            hostAddressSuffix = "1";
+            localAddressSuffix = "6";
             ports.primary = 3000;
         };
 
-        containers.forgejo = mkContainer config.server.reverseProxies.forgejo {
-            services.forgejo = {
-                enable = true;
+        containers.forgejo = let
+            proxy = config.server.reverseProxies.forgejo;
+        in
+            mkContainer proxy {
+                services.forgejo = {
+                    enable = true;
+                };
             };
-        };
     };
 }

@@ -25,6 +25,7 @@
                 # authelia
                 caddy
                 forgejo
+                glance
                 immich
                 vaultwarden
             ]
@@ -35,7 +36,11 @@
             ];
     };
 
-    flake.nixosModules.hermit = {pkgs, ...}: {
+    flake.nixosModules.hermit = {
+        pkgs,
+        config,
+        ...
+    }: {
         networking.hostName = "hermit";
         system.stateVersion = "26.11";
 
@@ -66,7 +71,7 @@
                 listen-address = "127.0.0.1";
                 bind-interfaces = true;
                 # point it to caddy
-                address = ["/test/10.0.0.2"];
+                address = ["/${config.server.domain}/10.0.0.2"];
                 # also allow regular, non container-bound traffic
                 server = ["1.1.1.1" "8.8.8.8"];
             };
