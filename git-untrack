@@ -1,0 +1,5 @@
+to stop tracking changes
+git update-index --assume-unchanged path
+and --no-assume-unchanged to resume
+used on modules/server/caddy-local-debug.crt
+so laptop and desktop can use different versions

@@ -25,7 +25,6 @@
         # may also be useful for secondary pkgs-unstable
         pkgs = import inputs.nixpkgs {system = "x86_64-linux";};
         modules = with self.homeModules; [
-            coding # programs and settings for software development
             defaultApps # mime type associations
             files # external usb devices
             git # version control system

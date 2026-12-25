@@ -59,6 +59,36 @@
             enable = true;
             policies.Certificates.ImportEnterpriseRoots = true;
         };
+        # set up fake dns that points to localhost
+        services.dnsmasq = {
+            enable = true;
+            settings = {
+                listen-address = "127.0.0.1";
+                bind-interfaces = true;
+                # point it to caddy
+                address = ["/test/10.0.0.2"];
+                # also allow regular, non container-bound traffic
+                server = ["1.1.1.1" "8.8.8.8"];
+            };
+        };
+        # configure networking to use fake dns
+        networking = {
+            nameservers = ["127.0.0.1"];
+            networkmanager = {
+                dns = "default";
+                insertNameservers = ["127.0.0.1"];
+            };
+            firewall = {
+                allowedTCPPorts = [53];
+                allowedUDPPorts = [53];
+            };
+        };
+        # networking.hosts."10.0.0.2" = [
+        #     "auth.test"
+        #     "git.test"
+        #     "pass.test"
+        #     "photos.test"
+        # ];
         # debugging block ends here
 
         # hardware config
