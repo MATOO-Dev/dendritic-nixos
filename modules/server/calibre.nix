@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
     flake.nixosModules.calibre = {
         config,
         mkContainer,
@@ -10,7 +10,7 @@
             hostAddressSuffix = "1";
             localAddressSuffix = "8";
             ports.primary = 8083;
-            faviconOverrideUrl = "https://calibre-ebook.com/favicon.ico";
+            # faviconOverrideUrl = "https://calibre-ebook.com/favicon.ico";
         };
 
         containers.calibre = let
@@ -18,14 +18,18 @@
         in
             mkContainer proxy {
                 services.calibre-server = {
-                    enable = true;
+                    enable = false;
                     host = "0.0.0.0";
                     # doesnt need to be opened in firewall
                     port = 8080;
+                    # todo: figure out how to create new lib
+                    libraries = [
+                        "/srv/books/library"
+                    ];
                 };
 
                 services.calibre-web = {
-                    enable = true;
+                    enable = false;
                     listen = {
                         ip = proxy.localAddress;
                         port = proxy.ports.primary;
@@ -34,8 +38,22 @@
                         enableBookUploading = true;
                         enableKepubify = true;
                         # this points to the calibre server directory, not an actual library
-                        # calibreLibrary = builtins.head config.services.calibre-server.libraries;
+                        calibreLibrary = builtins.head config.services.calibre-server.libraries;
                     };
+                };
+
+                systemd.tmpfiles.rules = [
+                    "d /srv/books/library 0750 calibre-web calibre-web -"
+                    "d /srv/books/ingest 0750 calibre-web calibre-web -"
+                ];
+
+                imports = [inputs.calibre-web-nextgen.nixosModules.default];
+                services.calibre-web-nextgen = {
+                    enable = true;
+                    listenAddress = proxy.localAddress;
+                    port = proxy.ports.primary;
+                    libraryDir = "/srv/books/library";
+                    ingestDir = "/srv/books/ingest";
                 };
             };
     };

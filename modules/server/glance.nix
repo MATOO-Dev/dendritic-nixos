@@ -35,29 +35,51 @@
                                     {
                                         size = "small";
                                         widgets = [
-                                            {
-                                                type = "clock";
-                                                hour-format = "24h";
-                                                timezones = [
-                                                    {
-                                                        timezone = "Europe/Berlin";
-                                                        label = "Germany";
-                                                    }
-                                                ];
-                                            }
-                                            {
-                                                type = "calendar";
-                                            }
+                                            # {
+                                            #     type = "server-stats";
+                                            #     servers = {
+                                            #         type = "local";
+                                            #         # name = config.server.domain;
+                                            #         name = "Hermit";
+                                            #     };
+                                            # }
+                                            # {
+                                            #     type = "dns-stats";
+                                            #     service = "adguard or similar";
+                                            #     url = "adguard url";
+                                            #     username = "adguard user";
+                                            #     password = "adguard pass";
+                                            # }
                                             {
                                                 type = "bookmarks";
                                                 groups = [
                                                     {
-                                                        title = "Foo";
-                                                        color = "10 70 50";
+                                                        title = "Nix";
+                                                        color = "205 59 66";
                                                         links = [
                                                             {
-                                                                title = "foo1";
-                                                                url = "https://youtube.com";
+                                                                title = "Packages";
+                                                                url = "https://search.nixos.org/packages";
+                                                            }
+                                                            {
+                                                                title = "Options";
+                                                                url = "https://search.nixos.org/options";
+                                                            }
+                                                            {
+                                                                title = "MyNixOS";
+                                                                url = "https://mynixos.com/";
+                                                            }
+                                                            {
+                                                                title = "Wiki";
+                                                                url = "https://wiki.nixos.org/wiki/NixOS_Wiki";
+                                                            }
+                                                            {
+                                                                title = "Issues";
+                                                                url = "https://github.com/NixOS/nixpkgs/issues";
+                                                            }
+                                                            {
+                                                                title = "PR Tracker";
+                                                                url = "https://nixpk.gs/pr-tracker.html";
                                                             }
                                                         ];
                                                     }
@@ -102,21 +124,19 @@
                                     {
                                         size = "small";
                                         widgets = [
-                                            # {
-                                            #     type = "server-stats";
-                                            #     servers = {
-                                            #         type = "local";
-                                            #         # name = config.server.domain;
-                                            #         name = "Hermit";
-                                            #     };
-                                            # }
-                                            # {
-                                            #     type = "dns-stats";
-                                            #     service = "adguard or similar";
-                                            #     url = "adguard url";
-                                            #     username = "adguard user";
-                                            #     password = "adguard pass";
-                                            # }
+                                            {
+                                                type = "clock";
+                                                hour-format = "24h";
+                                                timezones = [
+                                                    {
+                                                        timezone = "Europe/Berlin";
+                                                        label = "Germany";
+                                                    }
+                                                ];
+                                            }
+                                            {
+                                                type = "calendar";
+                                            }
                                         ];
                                     }
                                 ];

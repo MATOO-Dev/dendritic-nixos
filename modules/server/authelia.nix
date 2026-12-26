@@ -44,22 +44,22 @@
                                 default_redirection_url = config.server.domain;
                             }
                         ];
-                    };
 
-                    # examples
-                    # access_control = {
-                    #     default_policy = "deny";
-                    #     rules = [
-                    #         {
-                    #             domain = [mkDomain proxy];
-                    #             policy = "bypass";
-                    #         }
-                    #         {
-                    #             domain = ["git.local" "photos.local"];
-                    #             policy = "one_factor";
-                    #         }
-                    #     ];
-                    # };
+                        # examples
+                        # access_control = {
+                        #     default_policy = "deny";
+                        #     rules = [
+                        #         {
+                        #             domain = [mkDomain proxy];
+                        #             policy = "bypass";
+                        #         }
+                        #         {
+                        #             domain = ["git.local" "photos.local"];
+                        #             policy = "one_factor";
+                        #         }
+                        #     ];
+                        # };
+                    };
                 };
             };
     };
