@@ -1,12 +1,13 @@
 {
     flake.nixosModules.caddy = {
         pkgs,
+        lib,
         config,
         mkDomain,
         mkContainer,
         ...
     }: let
-        # auth = config.server.reverseProxies.authelia;
+        auth = config.server.reverseProxies.authelia;
     in {
         # i think this might build reverse proxy from caddy to itself. might break things
         # if it ever breaks, define this one container manually instead
@@ -32,12 +33,14 @@
                                 # TODO: check forward-auth shoud really be http instead of https
                                 value.extraConfig = ''
                                     tls internal
+                                    ${lib.optionalString (container-proxy.subdomain != "auth") ''
+                                        	forward_auth ${auth.localAddress}:${toString auth.ports.primary} {
+                                        		uri /api/authz/forward-auth
+                                        		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+                                        	}
+                                    ''}
                                     reverse_proxy ${container-proxy.localAddress}:${toString container-proxy.ports.primary}
                                 '';
-                                # forward_auth authelia:${auth.ports.primary} {
-                                # 	https://${auth.localAddress}:${auth.ports.primary}/api/authz/forward-auth
-                                # 	copy_headers Remote-User Remote-Groups Remote-Name Remote-Email
-                                # }
                             }
                         )
                         config.server.reverseProxies;

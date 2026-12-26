@@ -19,10 +19,11 @@
                 networking
                 nix
                 niri
+                sops
                 ##################
                 server
                 ##################
-                # authelia
+                authelia
                 caddy
                 calibre
                 forgejo

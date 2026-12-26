@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
     flake.nixosModules.server = {
         config,
         lib,
@@ -73,6 +73,12 @@
                             };
                         };
                     };
+
+                    secrets = lib.mkOption {
+                        type = lib.types.listOf lib.types.str;
+                        description = "secrets to expose to the container";
+                        default = [];
+                    };
                 };
 
                 config = {
@@ -82,6 +88,13 @@
             }));
         };
 
+        # declare secrets to make them available
+        config.sops.secrets =
+            lib.genAttrs
+            (lib.concatMap (proxy: proxy.secrets)
+                (lib.attrValues config.server.reverseProxies))
+            (_: {});
+
         # helper functions
         config._module.args = rec {
             # build a full subdomain.domain specification
@@ -89,24 +102,36 @@
             mkDomainNoHttps = proxy: "${lib.optionalString (proxy.subdomain != "") "${proxy.subdomain}."}${config.server.domain}";
             mkDomain = proxy: "https://${mkDomainNoHttps proxy}";
             getFavicon = proxy: "${mkDomain proxy}/favicon.ico";
+            mkSecret = secret: "/run/secrets/${secret}";
 
             # turn a proxy definition + service definition into a container definition
-            mkContainer = proxy: serviceConfig: {
-                autoStart = true;
-                privateNetwork = true;
-                hostAddress = proxy.hostAddress;
-                localAddress = proxy.localAddress;
+            mkContainer = let
+                hostConfig = config;
+            in
+                proxy: extraConfig: {
+                    autoStart = true;
+                    privateNetwork = true;
+                    hostAddress = proxy.hostAddress;
+                    localAddress = proxy.localAddress;
 
-                config = {lib, ...}: {
-                    system.stateVersion = "26.11";
-                    services.resolved.enable = true;
-                    networking.useHostResolvConf = lib.mkForce false;
-                    networking.firewall.allowedTCPPorts = [proxy.ports.primary] ++ builtins.attrValues (proxy.ports.tcp or {});
-                    networking.firewall.allowedUDPPorts = builtins.attrValues proxy.ports.udp;
+                    # share secrets with container
+                    bindMounts =
+                        lib.genAttrs
+                        (map (secretName: hostConfig.sops.secrets.${secretName}.path) proxy.secrets)
+                        (_: {isReadOnly = true;});
 
-                    imports = [serviceConfig];
+                    config = {lib, ...}: {
+                        # config for the container nixos instance
+                        system.stateVersion = "26.11";
+                        services.resolved.enable = true;
+                        networking.useHostResolvConf = lib.mkForce false;
+                        networking.firewall.allowedTCPPorts = [proxy.ports.primary] ++ builtins.attrValues (proxy.ports.tcp or {});
+                        networking.firewall.allowedUDPPorts = builtins.attrValues proxy.ports.udp;
+
+                        # imported service definition
+                        imports = [extraConfig];
+                    };
                 };
-            };
         };
     };
 }

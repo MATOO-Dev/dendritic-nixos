@@ -113,6 +113,7 @@
                                                         ## but filter out unwanted elements first
                                                         lib.filterAttrs (name: _:
                                                             !(builtins.elem name [
+                                                                "authelia"
                                                                 "caddy"
                                                                 "glance"
                                                             ]))

@@ -1,8 +1,10 @@
 {
     flake.nixosModules.authelia = {
+        pkgs,
         config,
         mkContainer,
         mkDomain,
+        mkSecret,
         ...
     }: {
         server.reverseProxies.authelia = {
@@ -10,12 +12,11 @@
             hostAddressSuffix = "1";
             localAddressSuffix = "3";
             ports.primary = 9091;
-        };
-
-        sops.secrets = {
-            "authelia/jwt-secret" = {};
-            "authelia/session-secret" = {};
-            "authelia/storage-encryption-key" = {};
+            secrets = [
+                "authelia/jwt-secret"
+                "authelia/session-secret"
+                "authelia/storage-encryption-key"
+            ];
         };
 
         containers.authelia = let
@@ -26,39 +27,52 @@
                     enable = true;
 
                     secrets = {
-                        jwtSecretFile = config.sops.secrets."authelia/jwt-secret".path;
-                        storageEncryptionKeyFile = config.sops.secrets."authelia/session-secret".path;
-                        sessionSecretFile = config.sops.secrets."authelia/storage-encryption-key".path;
+                        jwtSecretFile = mkSecret "authelia/jwt-secret";
+                        sessionSecretFile = mkSecret "authelia/session-secret";
+                        storageEncryptionKeyFile = mkSecret "authelia/storage-encryption-key";
                     };
 
                     settings = {
                         theme = "dark";
                         default_2fa_method = "totp";
                         log.level = "warn";
-                        server.address = "tcp://${proxy.localAddress}:${proxy.ports.primary}";
+                        server.address = "tcp://${proxy.localAddress}:${toString proxy.ports.primary}";
+
+                        storage.local.path = "/var/lib/authelia-main/db.sqlite3";
+                        notifier.filesystem.filename = "/var/lib/authelia-main/notifications.txt";
+
+                        authentication_backend.file.path = (pkgs.formats.yaml {}).generate "authelia-users.yml" {
+                            users.admin = {
+                                displayname = "Admin";
+                                password = "$argon2id$v=19$m=65536,t=3,p=4$wM5uDfyUABkbqqKZLcXbRA$e3OoVGddSjcMtqISfdBiTQ4LfI18UfkppSkfmivO0kY";
+                                email = "foo@bar.com";
+                                groups = ["admins"];
+                            };
+                        };
 
                         session.cookies = [
                             {
                                 domain = config.server.domain;
                                 authelia_url = mkDomain proxy;
-                                default_redirection_url = config.server.domain;
+                                default_redirection_url = "https://${config.server.domain}";
                             }
                         ];
 
-                        # examples
-                        # access_control = {
-                        #     default_policy = "deny";
-                        #     rules = [
-                        #         {
-                        #             domain = [mkDomain proxy];
-                        #             policy = "bypass";
-                        #         }
-                        #         {
-                        #             domain = ["git.local" "photos.local"];
-                        #             policy = "one_factor";
-                        #         }
-                        #     ];
-                        # };
+                        access_control = {
+                            default_policy = "deny";
+                            rules = [
+                                {
+                                    # allow access to authelia itself
+                                    domain = mkDomain proxy;
+                                    policy = "bypass";
+                                }
+                                {
+                                    # everything else is 2fa
+                                    domain_regex = "^([^.]+\.)*${config.server.domain}$";
+                                    policy = "two_factor";
+                                }
+                            ];
+                        };
                     };
                 };
             };

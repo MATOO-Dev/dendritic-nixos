@@ -62,5 +62,9 @@
 
         # calibre-web fork
         calibre-web-nextgen.url = "github:new-usemame/Calibre-Web-NextGen";
+
+        # secrets
+        sops-nix.url = "github:Mic92/sops-nix";
+        sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     };
 }
