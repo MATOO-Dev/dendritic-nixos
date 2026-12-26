@@ -27,6 +27,11 @@
                         type = lib.types.str;
                         description = "subdomain for this service, will be prepended to domain";
                     };
+                    faviconOverrideUrl = lib.mkOption {
+                        type = lib.types.nullOr lib.types.str;
+                        description = "ovverride url to favicon";
+                        default = null;
+                    };
 
                     localAddressSuffix = lib.mkOption {
                         type = lib.types.str;

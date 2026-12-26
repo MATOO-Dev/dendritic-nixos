@@ -1,5 +1,7 @@
 {
     flake.nixosModules.glance = {
+        pkgs,
+        lib,
         config,
         mkContainer,
         mkDomain,
@@ -14,15 +16,15 @@
         };
 
         containers.glance = let
-            proxies = config.server.reverseProxies;
+            proxy = config.server.reverseProxies.glance;
         in
-            mkContainer proxies.glance {
+            mkContainer proxy {
                 services.glance = {
                     enable = true;
                     settings = {
                         server = {
-                            host = proxies.glance.localAddress;
-                            port = proxies.glance.ports.primary;
+                            host = proxy.localAddress;
+                            port = proxy.ports.primary;
                         };
                         pages = [
                             {
@@ -74,23 +76,26 @@
                                                 type = "monitor";
                                                 cache = "1m";
                                                 title = "Services";
-                                                sites = [
-                                                    {
-                                                        title = "Forgejo";
-                                                        url = mkDomain proxies.forgejo;
-                                                        icon = getFavicon proxies.forgejo;
-                                                    }
-                                                    {
-                                                        title = "Vaultwarden";
-                                                        url = mkDomain proxies.vaultwarden;
-                                                        icon = getFavicon proxies.vaultwarden;
-                                                    }
-                                                    {
-                                                        title = "Immich";
-                                                        url = "https://photos.test.com";
-                                                        icon = getFavicon proxies.immich;
-                                                    }
-                                                ];
+                                                ## automatically map all proxy definitions to a list of sets
+                                                sites =
+                                                    pkgs.lib.mapAttrsToList (name: proxy: {
+                                                        title = lib.toSentenceCase name;
+                                                        url = mkDomain proxy;
+                                                        # get favicon from service web interface
+                                                        # unless its specified manually
+                                                        icon =
+                                                            if proxy.faviconOverrideUrl != null
+                                                            then proxy.faviconOverrideUrl
+                                                            else getFavicon proxy;
+                                                    }) (
+                                                        ## but filter out unwanted elements first
+                                                        lib.filterAttrs (name: _:
+                                                            !(builtins.elem name [
+                                                                "caddy"
+                                                                "glance"
+                                                            ]))
+                                                        config.server.reverseProxies
+                                                    );
                                             }
                                         ];
                                     }

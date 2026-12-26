@@ -24,6 +24,7 @@
                 ##################
                 # authelia
                 caddy
+                calibre
                 forgejo
                 glance
                 immich

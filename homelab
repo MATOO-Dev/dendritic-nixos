@@ -5,6 +5,7 @@
 ===============             ~ = working, not or partially configured       ===============
 ==========================================================================================
 ~ | dashboard				glance
+~ | ebooks					calibre-server + calibre-web
 ~ | git						forgejo
 ~ | passwords 				vaultwarden
 ~ | photos					immich
@@ -15,13 +16,12 @@
 ✗ | accounting				actualbudget or firefly iii
 ✗ | ad blocking				pihole or adguard home
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
-✗ | blocking				fail2ban (bans IPs after repeated login fails)
-✗ | ebooks					calibre-server + calibre-web
+✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
-✗ | git alt					tangled
+✗ | git alt					tangled (3rd party repo)
 ✗ | letters					paperless-ngx
 ✗ | messaging				fluxer + matrix
 ✗ | music					navidrome
