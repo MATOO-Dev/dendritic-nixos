@@ -4,6 +4,7 @@
 ==========================================================================================
 ===============             ~ = working, not or partially configured       ===============
 ==========================================================================================
+~ | dashboard				glance
 ~ | git						forgejo
 ~ | passwords 				vaultwarden
 ~ | photos					immich
@@ -27,7 +28,6 @@
 ✗ | pastebin				microbin
 ✗ | pdf editing				stirling
 ✗ | secrets					SOPS
-✗ | server dashboard		glance
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
 ✗ | uptime monitor			uptime kuma
