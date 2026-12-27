@@ -10,7 +10,7 @@
             hostAddressSuffix = "1";
             localAddressSuffix = "8";
             ports.primary = 8083;
-            # faviconOverrideUrl = "https://calibre-ebook.com/favicon.ico";
+            faviconOverrideUrl = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/calibre.svg";
         };
 
         containers.calibre = let

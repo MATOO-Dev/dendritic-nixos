@@ -9,6 +9,7 @@
 ~ | ebooks					calibre-server + calibre-web
 ~ | git						forgejo
 ~ | letters					paperless-ngx
+~ | music					navidrome
 ~ | passwords 				vaultwarden
 ~ | photos					immich
 ~ | secrets					sops-nix
@@ -26,7 +27,6 @@
 ✗ | game server				depends on the game
 ✗ | git alt					tangled (3rd party repo)
 ✗ | messaging				fluxer + matrix
-✗ | music					navidrome
 ✗ | pastebin				microbin
 ✗ | pdf editing				stirling
 ✗ | ssh						nixos

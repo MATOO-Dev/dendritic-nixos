@@ -10,6 +10,7 @@
             hostAddressSuffix = "1";
             localAddressSuffix = "5";
             ports.primary = 8222;
+            faviconOverrideUrl = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vaultwarden-light.svg";
         };
 
         containers.vaultwarden = let
