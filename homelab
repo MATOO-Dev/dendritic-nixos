@@ -8,8 +8,10 @@
 ~ | dashboard				glance
 ~ | ebooks					calibre-server + calibre-web
 ~ | git						forgejo
+~ | letters					paperless-ngx
 ~ | passwords 				vaultwarden
 ~ | photos					immich
+~ | secrets					sops-nix
 ==========================================================================================
 ===============             ✗ = not started or not working yet             ===============
 ==========================================================================================
@@ -23,12 +25,10 @@
 ✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled (3rd party repo)
-✗ | letters					paperless-ngx
 ✗ | messaging				fluxer + matrix
 ✗ | music					navidrome
 ✗ | pastebin				microbin
 ✗ | pdf editing				stirling
-✗ | secrets					SOPS
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
 ✗ | uptime monitor			uptime kuma

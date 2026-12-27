@@ -29,6 +29,7 @@
                 forgejo
                 glance
                 immich
+                paperless
                 vaultwarden
             ]
             ++ [
