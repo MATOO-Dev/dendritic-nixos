@@ -26,6 +26,7 @@
                 authelia
                 caddy
                 calibre
+                copyparty
                 forgejo
                 glance
                 immich

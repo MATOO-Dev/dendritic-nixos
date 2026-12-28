@@ -2,12 +2,13 @@
 ===============             ✓ = working and fully configured               ===============
 ==========================================================================================
 ==========================================================================================
-===============             ~ = working, not or partially configured       ===============
+===============             ~ = working, not or minimally configured       ===============
 ==========================================================================================
 ~ | SSO						authelia
 ~ | dashboard				glance
 ~ | ebooks					calibre-server + calibre-web
 ~ | file sharing			send
+~ | files					copyparty (3rd party repo)
 ~ | git						forgejo
 ~ | letters					paperless-ngx
 ~ | music					navidrome
@@ -25,7 +26,6 @@
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
-✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | messaging				fluxer + matrix
@@ -33,18 +33,13 @@
 ✗ | translations			libretranslate
 ✗ | uptime monitor			uptime kuma
 ==========================================================================================
-===============             skip or reconsider later                       ===============
-==========================================================================================
-✗ | media library			jellyfin or plex (dont have that many dvds, not worth it)
-✗ | website/blog			wordpress (would require imprint, dont want that public)
-==========================================================================================
 ===============             networking                                     ===============
 ==========================================================================================
 ~ | reverse proxy			caddy
 ✗ | domain					porkbun
 ✗ | dyndns					ddclient + porkbun API
-✗ | mesh network			netbird? (can maybe use for additional reverse proxy layer?)
-✗ | email alerts			msmtp + smtp2go?
+✗ | mesh network			tailscale? netbird? (extra reverse proxy layer?)
+✗ | email alerts			msmtp + smtp2go? + ntfy?
 ==========================================================================================
 ===============             setup                                          ===============
 ==========================================================================================

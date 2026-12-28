@@ -63,6 +63,9 @@
         # calibre-web fork
         calibre-web-nextgen.url = "github:new-usemame/Calibre-Web-NextGen";
 
+        # simple file server
+        copyparty.url = "github:9001/copyparty";
+
         # secrets
         sops-nix.url = "github:Mic92/sops-nix";
         sops-nix.inputs.nixpkgs.follows = "nixpkgs";
