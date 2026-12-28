@@ -65,8 +65,3 @@ vim.opt.updatetime = 50
 
 -- higher conceallevel for obsidian, typst, etc.
 vim.opt.conceallevel = 2
-
--- link + register to system clipboard
-vim.opt.clipboard = 'unnamedplus'
-
-

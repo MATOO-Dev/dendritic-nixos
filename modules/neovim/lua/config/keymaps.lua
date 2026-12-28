@@ -46,4 +46,5 @@ vim.keymap.set('n', '<f2>', vim.lsp.buf.rename, { desc = 'Rename symbol' })
 vim.keymap.set('n', '<leader>ca', vim.lsp.buf.code_action, { desc = '[C]ode [A]ction' })
 
 -- copy to system clipboard
-vim.keymap.set('v', '<leader>y', '"+y', { desc = 'Copy to clipboard' })
+vim.keymap.set('v', '<leader>y', '"+y', { desc = '[Y]ank to clipboard' })
+vim.keymap.set('v', '<leader>p', '"+p', { desc = '[P]aste from clipboard' })
