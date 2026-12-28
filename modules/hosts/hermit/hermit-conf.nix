@@ -31,6 +31,7 @@
                 immich
                 navidrome
                 paperless
+                send
                 vaultwarden
             ]
             ++ [
