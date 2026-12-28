@@ -7,10 +7,13 @@
 ~ | SSO						authelia
 ~ | dashboard				glance
 ~ | ebooks					calibre-server + calibre-web
+~ | file sharing			send
 ~ | git						forgejo
 ~ | letters					paperless-ngx
 ~ | music					navidrome
 ~ | passwords 				vaultwarden
+~ | pastebin				microbin
+~ | pdf editing				stirling
 ~ | photos					immich
 ~ | secrets					sops-nix
 ==========================================================================================
@@ -21,14 +24,11 @@
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
 ✗ | excalidraw				excaliself? 
-✗ | file sharing			send
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
-✗ | git alt					tangled (3rd party repo)
+✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | messaging				fluxer + matrix
-✗ | pastebin				microbin
-✗ | pdf editing				stirling
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
 ✗ | uptime monitor			uptime kuma
@@ -41,9 +41,10 @@
 ===============             networking                                     ===============
 ==========================================================================================
 ~ | reverse proxy			caddy
-✗ | domain					porkbun 13, njal.la 30 ionos 24
-✗ | dyndns					ddclient or fritzbox
-✗ | mesh network			netbird (can maybe use for additional reverse proxy layer?)
+✗ | domain					porkbun
+✗ | dyndns					ddclient + porkbun API
+✗ | mesh network			netbird? (can maybe use for additional reverse proxy layer?)
+✗ | email alerts			msmtp + smtp2go?
 ==========================================================================================
 ===============             setup                                          ===============
 ==========================================================================================
@@ -54,9 +55,9 @@
 ==========================================================================================
 ===============             hostnames                                      ===============
 ==========================================================================================
-✓ | desktop/main			???
+~ | desktop/main			???
 ✓ | laptop					traveler
 ✓ | virt machine			virtuoso
-~ | homeserver				hermit
+✓ | homeserver				hermit
 ✗ | work computer			labourer
 ✗ | off-site backup			warden?

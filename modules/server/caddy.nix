@@ -34,10 +34,10 @@
                                 value.extraConfig = ''
                                     tls internal
                                     ${lib.optionalString (container-proxy.subdomain != "auth") ''
-                                        	forward_auth ${auth.localAddress}:${toString auth.ports.primary} {
-                                        		uri /api/authz/forward-auth
-                                        		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
-                                        	}
+                                        		forward_auth ${auth.localAddress}:${toString auth.ports.primary} {
+                                        			uri /api/authz/forward-auth
+                                        			copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+                                        		}
                                     ''}
                                     reverse_proxy ${container-proxy.localAddress}:${toString container-proxy.ports.primary}
                                 '';

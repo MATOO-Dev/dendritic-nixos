@@ -29,9 +29,11 @@
                 forgejo
                 glance
                 immich
+                microbin
                 navidrome
                 paperless
                 send
+                stirling
                 vaultwarden
             ]
             ++ [

@@ -66,6 +66,11 @@
                                     domain = mkDomain proxy;
                                     policy = "bypass";
                                 }
+                                # {
+                                #     # allow access to shared files, but not to share itself
+                                #     domain_regex = "https://send.${config.server.domain}/download/.+";
+                                #     policy = "bypass";
+                                # }
                                 {
                                     # everything else is 2fa
                                     domain_regex = "^([^.]+\.)*${config.server.domain}$";
