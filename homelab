@@ -24,6 +24,7 @@
 ✗ | ad blocking				pihole or adguard home
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
+✗ | bookmarks				linkwarden
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | game server				depends on the game
@@ -56,3 +57,8 @@
 ✓ | homeserver				hermit
 ✗ | work computer			labourer
 ✗ | off-site backup			warden?
+==========================================================================================
+===============             general todos                                  ===============
+==========================================================================================
+✗ | helpers					consider whether to use or write manually
+

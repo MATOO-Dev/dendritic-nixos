@@ -30,6 +30,7 @@
                 forgejo
                 glance
                 immich
+                # mailer
                 microbin
                 navidrome
                 paperless
