@@ -24,6 +24,8 @@
                     port = 8080;
                     # todo: figure out how to create new lib
                     libraries = [
+                        # TODO: this is not the default directory, its created using systemd tmpfiles
+                        # need to figure out alternative way to create library before service start
                         "/srv/books/library"
                     ];
                 };

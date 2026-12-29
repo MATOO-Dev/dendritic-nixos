@@ -30,6 +30,7 @@
                 forgejo
                 glance
                 immich
+                linkwarden
                 # mailer
                 microbin
                 navidrome

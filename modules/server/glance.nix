@@ -35,6 +35,10 @@
                                     {
                                         size = "small";
                                         widgets = [
+                                            {
+                                                type = "clock";
+                                                hour-format = "24h";
+                                            }
                                             # {
                                             #     type = "server-stats";
                                             #     servers = {
@@ -119,24 +123,6 @@
                                                             ]))
                                                         config.server.reverseProxies
                                                     );
-                                            }
-                                        ];
-                                    }
-                                    {
-                                        size = "small";
-                                        widgets = [
-                                            {
-                                                type = "clock";
-                                                hour-format = "24h";
-                                                timezones = [
-                                                    {
-                                                        timezone = "Europe/Berlin";
-                                                        label = "Germany";
-                                                    }
-                                                ];
-                                            }
-                                            {
-                                                type = "calendar";
                                             }
                                         ];
                                     }

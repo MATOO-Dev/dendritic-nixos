@@ -74,7 +74,8 @@
                                 {
                                     # everything else is 2fa
                                     domain_regex = "^([^.]+\.)*${config.server.domain}$";
-                                    policy = "two_factor";
+                                    # policy = "two_factor";
+                                    policy = "bypass";
                                 }
                             ];
                         };

@@ -5,6 +5,7 @@
 ===============             ~ = working, not or minimally configured       ===============
 ==========================================================================================
 ~ | SSO						authelia
+~ | bookmarks				linkwarden
 ~ | dashboard				glance
 ~ | ebooks					calibre-server + calibre-web
 ~ | file sharing			send
@@ -24,12 +25,13 @@
 ✗ | ad blocking				pihole or adguard home
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
-✗ | bookmarks				linkwarden
+✗ | bot protection			anubis
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | messaging				fluxer + matrix
+✗ | speedtest				speedtester?
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
 ✗ | uptime monitor			uptime kuma
