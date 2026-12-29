@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.glance = {
+    flake.nixosModules.glance-old = {
         pkgs,
         lib,
         config,

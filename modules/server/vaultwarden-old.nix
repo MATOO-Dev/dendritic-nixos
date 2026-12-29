@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.vaultwarden = {
+    flake.nixosModules.vaultwarden-old = {
         config,
         mkContainer,
         mkDomainNoHttps,

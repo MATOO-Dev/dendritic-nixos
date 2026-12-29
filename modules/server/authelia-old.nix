@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.authelia = {
+    flake.nixosModules.authelia-old = {
         pkgs,
         config,
         mkContainer,

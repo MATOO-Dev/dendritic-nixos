@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.send = {
+    flake.nixosModules.send-old = {
         config,
         mkContainer,
         mkDomain,

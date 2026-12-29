@@ -1,5 +1,5 @@
 {inputs, ...}: {
-    flake.nixosModules.server = {
+    flake.nixosModules.server-old = {
         config,
         lib,
         ...

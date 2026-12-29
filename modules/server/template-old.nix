@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.TEMPLATE = {
+    flake.nixosModules.TEMPLATE-old = {
         config,
         mkContainer,
         ...

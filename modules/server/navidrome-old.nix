@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.navidrome = {
+    flake.nixosModules.navidrome-old = {
         config,
         mkContainer,
         ...

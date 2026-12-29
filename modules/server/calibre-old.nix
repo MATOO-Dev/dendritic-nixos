@@ -1,5 +1,5 @@
 {inputs, ...}: {
-    flake.nixosModules.calibre = {
+    flake.nixosModules.calibre-old = {
         config,
         mkContainer,
         mkDomain,

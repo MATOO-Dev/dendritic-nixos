@@ -1,5 +1,5 @@
 {
-    # flake.nixosModules.forgejo = {
+    # flake.nixosModules.forgejo-old-old = {
     #     config,
     #     mkDomain,
     #     ...

@@ -10,7 +10,7 @@
                 admin
                 bootloader
                 extraPackages
-                fonts
+                # fonts
                 graphics
                 input
                 kernel
@@ -21,23 +21,23 @@
                 niri
                 sops
                 ##################
-                server
+                server-old
                 ##################
-                authelia
-                caddy
-                calibre
-                copyparty
-                forgejo
-                glance
-                immich
-                linkwarden
-                # mailer
-                microbin
-                navidrome
-                paperless
-                send
-                stirling
-                vaultwarden
+                authelia-old
+                caddy-old
+                calibre-old
+                copyparty-old
+                forgejo-old
+                glance-old
+                immich-old
+                linkwarden-old
+                # mailer-old
+                microbin-old
+                navidrome-old
+                paperless-old
+                send-old
+                stirling-old
+                vaultwarden-old
             ]
             ++ [
                 # TODO: name

@@ -1,5 +1,5 @@
 {inputs, ...}: {
-    flake.nixosModules.copyparty = {
+    flake.nixosModules.copyparty-old = {
         config,
         mkContainer,
         ...

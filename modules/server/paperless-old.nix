@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.paperless = {
+    flake.nixosModules.paperless-old = {
         config,
         mkContainer,
         mkDomainNoHttps,

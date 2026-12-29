@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.mailer = {
+    flake.nixosModules.mailer-old = {
         config,
         mkContainer,
         mkDomain,

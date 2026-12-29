@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.stirling = {
+    flake.nixosModules.stirling-old = {
         pkgs,
         config,
         mkContainer,

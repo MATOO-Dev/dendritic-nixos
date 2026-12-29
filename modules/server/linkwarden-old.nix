@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.linkwarden = {
+    flake.nixosModules.linkwarden-old = {
         config,
         mkContainer,
         mkSecret,

@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.microbin = {
+    flake.nixosModules.microbin-old = {
         config,
         mkContainer,
         mkDomain,

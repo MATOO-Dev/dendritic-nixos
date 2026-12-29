@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.immich = {
+    flake.nixosModules.immich-old = {
         config,
         mkContainer,
         ...

@@ -1,5 +1,5 @@
 {
-    flake.nixosModules.caddy = {
+    flake.nixosModules.caddy-old = {
         pkgs,
         lib,
         config,
@@ -25,6 +25,21 @@
             mkContainer proxy {
                 services.caddy = {
                     enable = true;
+                    extraConfig = ''
+                        (anubis) {
+                        	route { 
+                        		reverse_proxy /.within.website/* anubic:8923
+                        		forward_auth anubis:8923 {
+                        			uri /.within.website/x/cmd/anubis/api/check
+                        			trusted_proxies private_ranges
+                        			@unauthorized status 401
+                        			handle_response @unauthorized {
+                        				redir * /.within/webite/?redir={uri} 307
+                        			}
+                        		}
+                        	}
+                        }
+                    '';
                     # map each proxy entry to virutalHosts.hostname.extraConfig = reverse_proxy upstream:port
                     virtualHosts =
                         pkgs.lib.mapAttrs' (
