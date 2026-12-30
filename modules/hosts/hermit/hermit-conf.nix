@@ -27,11 +27,8 @@
                 anubis
                 authelia
                 caddy
+                glance
                 ##################
-                # server-old
-                ##################
-                # authelia-old
-                # caddy-old
                 # calibre-old
                 # copyparty-old
                 # forgejo-old

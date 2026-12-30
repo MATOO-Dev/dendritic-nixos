@@ -50,7 +50,7 @@
                         authentication_backend.file.path = (pkgs.formats.yaml {}).generate "authelia-users.yml" {
                             users.admin = {
                                 displayname = "Admin";
-                                password = "$argon2id$v=19$m=65536,t=3,p=4$wM5uDfyUABkbqqKZLcXbRA$e3OoVGddSjcMtqISfdBiTQ4LfI18UfkppSkfmivO0kY";
+                                password = "$argon2id$v=19$m=65536,t=3,p=4$Hy70S7R9ZT2OusoqaNC/5A$VS11HCOZZoxIOOui/NOez/v/bD22MwZoC3ieUdqN9dU";
                                 email = "foo@bar.com";
                                 groups = ["admins"];
                             };
@@ -76,7 +76,8 @@
                                     # everything else is 2fa
                                     domain_regex = "^([^.]+\.)*${config.homelab.domain}$";
                                     # policy = "two_factor";
-                                    policy = "bypass"; # debug
+                                    policy = "one_factor"; # debug
+                                    # policy = "bypass"; # debug
                                 }
                             ];
                         };

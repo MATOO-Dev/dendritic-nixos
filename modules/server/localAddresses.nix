@@ -19,7 +19,7 @@
                 # stirling.localSuffix = 15;
 
                 # accounts & links, starts at 30
-                # glance.localSuffix = 30;
+                glance.localSuffix = 30;
                 # forgejo.localSuffix = 31;
                 # calibre.localSuffix = 32;
                 # send.localSuffix = 33;

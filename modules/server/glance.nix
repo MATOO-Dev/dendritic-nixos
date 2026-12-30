@@ -1,30 +1,31 @@
 {
-    flake.nixosModules.glance-old = {
-        pkgs,
-        lib,
+    flake.nixosModules.glance = {
         config,
-        mkContainer,
-        mkDomain,
-        getFavicon,
+        lib,
+        pkgs,
         ...
     }: {
-        server.reverseProxies.glance = {
+        homelab.services.glance = {
             subdomain = "";
-            hostAddressSuffix = "1";
-            localAddressSuffix = "4";
-            ports.primary = 8080;
+            iconUrl = null;
+            port = 8080;
+            publicAccess = true;
         };
 
         containers.glance = let
-            proxy = config.server.reverseProxies.glance;
-        in
-            mkContainer proxy {
+            cfg = config.homelab.services.glance;
+        in {
+            localAddress = cfg.localAddress;
+
+            config = {...}: {
+                networking.firewall.allowedTCPPorts = [cfg.port];
+
                 services.glance = {
                     enable = true;
                     settings = {
                         server = {
-                            host = proxy.localAddress;
-                            port = proxy.ports.primary;
+                            host = cfg.localAddress;
+                            port = cfg.port;
                         };
                         pages = [
                             {
@@ -108,24 +109,23 @@
                                                 title = "Services";
                                                 ## automatically map all proxy definitions to a list of sets
                                                 sites =
-                                                    pkgs.lib.mapAttrsToList (name: proxy: {
+                                                    pkgs.lib.mapAttrsToList (name: service: {
                                                         title = lib.toSentenceCase name;
-                                                        url = mkDomain proxy;
-                                                        # get favicon from service web interface
-                                                        # unless its specified manually
+                                                        url = "$https://${service.subdomain}.${config.homelab.domain}";
                                                         icon =
-                                                            if proxy.faviconOverrideUrl != null
-                                                            then proxy.faviconOverrideUrl
-                                                            else getFavicon proxy;
+                                                            if service.iconUrl == null
+                                                            then ""
+                                                            else service.iconUrl;
                                                     }) (
                                                         ## but filter out unwanted elements first
                                                         lib.filterAttrs (name: _:
                                                             !(builtins.elem name [
                                                                 "authelia"
+                                                                "anubis"
                                                                 "caddy"
                                                                 "glance"
                                                             ]))
-                                                        config.server.reverseProxies
+                                                        config.homelab.services
                                                     );
                                             }
                                         ];
@@ -136,5 +136,6 @@
                     };
                 };
             };
+        };
     };
 }

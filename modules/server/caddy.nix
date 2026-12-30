@@ -79,14 +79,20 @@
                     virtualHosts =
                         pkgs.lib.mapAttrs' (
                             _: service: {
-                                name = "https://${service.subdomain}.${config.homelab.domain}";
+                                name =
+                                    if service.subdomain == ""
+                                    then "https://${config.homelab.domain}"
+                                    else "https://${service.subdomain}.${config.homelab.domain}";
+
                                 value.extraConfig = let
                                     port = service.port;
                                 in ''
                                     tls internal # TODO: remove once on live machine
-                                    ${lib.optionalString service.publicAccess "import anubis"} 
-                                    ${lib.optionalString (service.subdomain != "auth") "import authelia"}
-                                    reverse_proxy ${service.localAddress}:${toString port}
+                                    route {
+                                    	${lib.optionalString service.publicAccess "import anubis"} 
+                                    	${lib.optionalString (service.subdomain != "auth") "import authelia"}
+                                    	reverse_proxy ${service.localAddress}:${toString port}
+                                    }
                                 '';
                                 # ${lib.optionalString (service.publicAccess == false) "import meshnet"}
                             }

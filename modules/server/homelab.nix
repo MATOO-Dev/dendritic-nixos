@@ -100,7 +100,6 @@
                                 publicAccess = lib.mkOption {
                                     type = lib.types.bool;
                                     description = "whether to make this service accessible without mesh network";
-                                    readOnly = true;
                                     default = false;
                                 };
                             };
