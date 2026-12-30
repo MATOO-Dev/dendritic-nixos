@@ -25,6 +25,7 @@
                 localAddresses
                 ##################
                 anubis
+                authelia
                 caddy
                 ##################
                 # server-old

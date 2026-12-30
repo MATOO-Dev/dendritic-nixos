@@ -14,6 +14,7 @@
 
         containers.caddy = let
             anubis = config.homelab.services.anubis;
+            auth = config.homelab.services.authelia;
         in {
             localAddress = config.homelab.services.caddy.localAddress;
 
@@ -40,6 +41,13 @@
                         		}
                         	}
                         }
+
+                        (authelia) {
+                        	forward_auth ${auth.localAddress}:${toString auth.port} {
+                        		uri /api/authz/forward-auth
+                        		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+                        	}
+                        }
                     '';
 
                     # route anubis failures to tarpit
@@ -60,17 +68,6 @@
                     # 	}
                     # }
 
-                    # extraConfig = ''
-                    #     (authelia) {
-                    #     	forward_auth ${auth.localAddress}:${toString auth.ports.primary} {
-                    #     		uri /api/authz/forward-auth
-                    #     		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
-                    #     	}
-                    #     }
-                    #     (meshnet) {
-                    #     }
-                    # '';
-
                     # debug
                     # apply settings for all reverse proxies
                     # virtualHosts."test.com".extraConfig = ''
@@ -86,12 +83,12 @@
                                 value.extraConfig = let
                                     port = service.port;
                                 in ''
-                                    tls internal
+                                    tls internal # TODO: remove once on live machine
                                     ${lib.optionalString service.publicAccess "import anubis"} 
-                                    # ${lib.optionalString service.publicAccess == false "import meshnet"} 
-                                    # (authelia)
-                                    reverse_proxy ${service.localAddress}:${toString port};
+                                    ${lib.optionalString (service.subdomain != "auth") "import authelia"}
+                                    reverse_proxy ${service.localAddress}:${toString port}
                                 '';
+                                # ${lib.optionalString (service.publicAccess == false) "import meshnet"}
                             }
                         )
                         # filter out services caddy should not build reverse proxies to

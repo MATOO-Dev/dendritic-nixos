@@ -6,7 +6,7 @@
                 # internal-only
                 caddy.localSuffix = 2;
                 anubis.localSuffix = 3;
-                # authelia.localSuffix = 4;
+                authelia.localSuffix = 4;
                 # meshnet.localSuffix = 5;
                 # tarpit.localSuffix = 6;
 
