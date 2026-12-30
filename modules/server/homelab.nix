@@ -36,11 +36,17 @@
                         default = "10.0.0";
                     };
 
+                    hostSuffix = lib.mkOption {
+                        type = lib.types.int;
+                        description = "host address suffix after subnet mask";
+                        readOnly = true;
+                    };
+
                     hostAddress = lib.mkOption {
                         type = lib.types.str;
-                        description = "host address for containers";
+                        description = "host address for all containers";
                         readOnly = true;
-                        default = "${config.homelab.subnetMask}.1";
+                        default = "${config.homelab.subnetMask}.${toString config.homelab.hostSuffix}";
                     };
 
                     domain = lib.mkOption {

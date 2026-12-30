@@ -3,7 +3,6 @@
         homelab.service.TEMPLATE = {
             subdomain = "SUBDOMAIN";
             iconUrl = "ICON";
-            localSuffix = 69;
             port = 418;
         };
 

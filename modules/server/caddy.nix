@@ -8,7 +8,6 @@
         homelab.services.caddy = {
             subdomain = null;
             iconUrl = null;
-            localSuffix = 2;
             port = null;
             publicAccess = true;
         };
