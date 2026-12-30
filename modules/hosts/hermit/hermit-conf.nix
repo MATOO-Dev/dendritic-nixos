@@ -24,6 +24,7 @@
                 homelab
                 localAddresses
                 ##################
+                anubis
                 caddy
                 ##################
                 # server-old

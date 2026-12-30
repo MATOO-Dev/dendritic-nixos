@@ -1,6 +1,6 @@
 {
     flake.nixosModules.TEMPLATE = {config, ...}: {
-        homelab.service.TEMPLATE = {
+        homelab.services.TEMPLATE = {
             subdomain = "SUBDOMAIN";
             iconUrl = "ICON";
             port = 418;

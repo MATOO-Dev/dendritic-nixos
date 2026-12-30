@@ -85,6 +85,10 @@
                                                                 title = "PR Tracker";
                                                                 url = "https://nixpk.gs/pr-tracker.html";
                                                             }
+                                                            {
+                                                                title = "Noogle";
+                                                                url = "https://noogle.dev/";
+                                                            }
                                                         ];
                                                     }
                                                 ];
