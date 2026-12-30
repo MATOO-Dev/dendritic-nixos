@@ -1,0 +1,28 @@
+internal-only
+=========================
+host           10.20.0.1
+caddy          10.20.0.2
+anubis         10.20.0.3
+authelia       10.20.0.4
+
+meshnet-only
+=========================
+vaultwarden    10.20.0.5
+immich         10.20.0.6
+paperless      10.20.0.7
+stirling       10.20.0.8
+copyparty      10.20.0.9
+navidrome      10.20.0.10
+
+friends & links
+=========================
+forgejo        10.20.0.11
+calibre        10.20.0.12
+send           10.20.0.13
+microbin       10.20.0.14
+tangled        10.20.0.15
+
+undecided
+=========================
+glance
+mailer 

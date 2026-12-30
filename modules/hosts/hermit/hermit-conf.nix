@@ -21,23 +21,25 @@
                 niri
                 sops
                 ##################
-                server-old
+                homelab
                 ##################
-                authelia-old
-                caddy-old
-                calibre-old
-                copyparty-old
-                forgejo-old
-                glance-old
-                immich-old
-                linkwarden-old
-                # mailer-old
-                microbin-old
-                navidrome-old
-                paperless-old
-                send-old
-                stirling-old
-                vaultwarden-old
+                ##################
+                ##################
+                # authelia-old
+                # caddy-old
+                # calibre-old
+                # copyparty-old
+                # forgejo-old
+                # glance-old
+                # immich-old
+                # linkwarden-old
+                # # mailer-old
+                # microbin-old
+                # navidrome-old
+                # paperless-old
+                # send-old
+                # stirling-old
+                # vaultwarden-old
             ]
             ++ [
                 # TODO: name
@@ -81,7 +83,7 @@
                 listen-address = "127.0.0.1";
                 bind-interfaces = true;
                 # point it to caddy
-                address = ["/${config.server.domain}/10.0.0.2"];
+                address = ["/${config.homelab.domain}/10.0.0.2"];
                 # also allow regular, non container-bound traffic
                 server = ["1.1.1.1" "8.8.8.8"];
             };
