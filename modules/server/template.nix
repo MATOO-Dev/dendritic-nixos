@@ -3,12 +3,12 @@
         homelab.service.TEMPLATE = {
             subdomain = "SUBDOMAIN";
             iconUrl = "ICON";
-            localAddressSuffix = 69;
-            port = 418; # I'm a teapot
+            localSuffix = 69;
+            port = 418;
         };
 
         containers.TEMPLATE = let
-            cfg = config.homelab.service.TEMPLATE;
+            cfg = config.homelab.services.TEMPLATE;
         in {
             localAddress = cfg.localAddress;
 

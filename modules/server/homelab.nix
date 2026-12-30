@@ -57,7 +57,7 @@
                         default = "26.11";
                     };
 
-                    service = lib.mkOption {
+                    services = lib.mkOption {
                         type = lib.types.attrsOf (lib.types.submodule (submoduleArgs @ {...}: {
                             options = {
                                 subdomain = lib.mkOption {
@@ -67,12 +67,12 @@
                                 };
 
                                 iconUrl = lib.mkOption {
-                                    type = lib.types.str;
+                                    type = lib.types.nullOr lib.types.str;
                                     description = "url for service icon";
                                     readOnly = true;
                                 };
 
-                                localAddressSuffix = lib.mkOption {
+                                localSuffix = lib.mkOption {
                                     type = lib.types.int;
                                     description = "local address suffix after subnet mask";
                                     readOnly = true;
@@ -82,13 +82,20 @@
                                     type = lib.types.str;
                                     description = "local address of the container";
                                     readOnly = true;
-                                    default = "${config.homelab.subnetMask}.${toString submoduleArgs.config.localAddressSuffix}";
+                                    default = "${config.homelab.subnetMask}.${toString submoduleArgs.config.localSuffix}";
                                 };
 
                                 port = lib.mkOption {
-                                    type = lib.types.port;
+                                    type = lib.types.nullOr lib.types.port;
                                     description = "main port used for outside communication";
                                     readOnly = true;
+                                };
+
+                                publicAccess = lib.mkOption {
+                                    type = lib.types.bool;
+                                    description = "whether to make this service accessible without mesh network";
+                                    readOnly = true;
+                                    default = false;
                                 };
                             };
                         }));
