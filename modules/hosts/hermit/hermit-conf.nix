@@ -21,15 +21,17 @@
                 niri
                 sops
                 ##################
-                homelab
-                localAddresses
-                ##################
                 anubis
                 authelia
                 caddy
+                homelab
+                localAddresses
+                ##################
                 calibre
                 forgejo
                 glance
+                send
+                ##################
                 ##################
                 # copyparty-old
                 # immich-old
@@ -38,7 +40,6 @@
                 # microbin-old
                 # navidrome-old
                 # paperless-old
-                # send-old
                 # stirling-old
                 # vaultwarden-old
             ]
