@@ -7,6 +7,7 @@
 ~ | SSO						authelia
 ~ | bot protection			anubis
 ~ | dashboard				glance
+~ | ebooks					calibre-web-nextgen
 ~ | git						forgejo
 ~ | secrets					sops-nix
 ==========================================================================================
@@ -17,7 +18,6 @@
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
 ✗ | bookmarks				linkwarden
-✗ | ebooks					calibre-server + calibre-web
 ✗ | excalidraw				excaliself? 
 ✗ | file sharing			send
 ✗ | file sync				syncthing (no seperate instances for different users!)

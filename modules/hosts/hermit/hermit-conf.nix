@@ -27,10 +27,10 @@
                 anubis
                 authelia
                 caddy
+                calibre
                 forgejo
                 glance
                 ##################
-                # calibre-old
                 # copyparty-old
                 # immich-old
                 # linkwarden-old
