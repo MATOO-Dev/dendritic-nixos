@@ -24,7 +24,6 @@
                         USE_REMOTE_ADDRESS = false;
                         COOKIE_SECURE = true;
                         COOKIE_DOMAIN = config.homelab.domain;
-                        REDIRECT_DOMAINS = config.homelab.domain;
                     };
                     policy = {
                         extraBots = [

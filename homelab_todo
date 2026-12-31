@@ -7,6 +7,7 @@
 ~ | SSO						authelia
 ~ | bot protection			anubis
 ~ | dashboard				glance
+~ | git						forgejo
 ~ | secrets					sops-nix
 ==========================================================================================
 ===============             ✗ = not started or not working yet             ===============
@@ -22,7 +23,6 @@
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
-✗ | git						forgejo
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | letters					paperless-ngx
 ✗ | messaging				fluxer + matrix

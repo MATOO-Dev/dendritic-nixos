@@ -111,11 +111,8 @@
                                                 sites =
                                                     pkgs.lib.mapAttrsToList (name: service: {
                                                         title = lib.toSentenceCase name;
-                                                        url = "$https://${service.subdomain}.${config.homelab.domain}";
-                                                        icon =
-                                                            if service.iconUrl == null
-                                                            then ""
-                                                            else service.iconUrl;
+                                                        url = "https://${service.subdomain}.${config.homelab.domain}";
+                                                        icon = service.iconUrl;
                                                     }) (
                                                         ## but filter out unwanted elements first
                                                         lib.filterAttrs (name: _:
