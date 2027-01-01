@@ -4,6 +4,17 @@
             subdomain = "send";
             iconUrl = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/send.svg";
             port = 1443;
+            authBypass = let
+                cfg = config.homelab.services.send;
+            in ''
+                @sendDownload {
+                		method GET
+                		path /download/* /api/metadata/*
+                	}
+                handle @sendDownload {
+                	reverse_proxy ${cfg.localAddress}:${toString cfg.port}
+                }
+            '';
         };
 
         containers.send = let

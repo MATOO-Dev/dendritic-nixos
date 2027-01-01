@@ -76,8 +76,8 @@
                                     # everything else is 2fa
                                     domain_regex = "^([^.]+\.)*${config.homelab.domain}$";
                                     # policy = "two_factor";
-                                    policy = "one_factor"; # debug
-                                    # policy = "bypass"; # debug
+                                    # policy = "one_factor"; # debug
+                                    policy = "bypass"; # debug
                                 }
                             ];
                         };

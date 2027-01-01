@@ -30,7 +30,7 @@
                 calibre
                 forgejo
                 glance
-                send
+                gokapi
                 ##################
                 ##################
                 # copyparty-old

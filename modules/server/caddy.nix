@@ -68,14 +68,6 @@
                     # 	}
                     # }
 
-                    # debug
-                    # apply settings for all reverse proxies
-                    # virtualHosts."test.com".extraConfig = ''
-                    #     tls internall
-                    #     import anubis
-                    #     respond "passed anubis check"
-                    # '';
-
                     virtualHosts =
                         pkgs.lib.mapAttrs' (
                             _: service: {
@@ -84,17 +76,22 @@
                                     then "https://${config.homelab.domain}"
                                     else "https://${service.subdomain}.${config.homelab.domain}";
 
+                                # stage 1: anubis for public, meshnet for private
+                                # stage 2: bypass authentication for public share links
+                                # stage 3: authenticate
+                                # stage 4: forward to container
                                 value.extraConfig = let
                                     port = service.port;
                                 in ''
                                     tls internal # TODO: remove once on live machine
                                     route {
                                     	${lib.optionalString service.publicAccess "import anubis"} 
+                                    	# ${lib.optionalString (service.publicAccess == false) "import meshnet"}
+                                    	# ${lib.optionalString (service.authBypass != null) "${service.authBypass}"}
                                     	${lib.optionalString (service.subdomain != "auth") "import authelia"}
                                     	reverse_proxy ${service.localAddress}:${toString port}
                                     }
                                 '';
-                                # ${lib.optionalString (service.publicAccess == false) "import meshnet"}
                             }
                         )
                         # filter out services caddy should not build reverse proxies to
