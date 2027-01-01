@@ -8,7 +8,7 @@
 ~ | bot protection			anubis
 ~ | dashboard				glance
 ~ | ebooks					calibre-web-nextgen
-~ | file sharing			send
+~ | file sharing			sharry (pingvin share x?)
 ~ | git						forgejo
 ~ | secrets					sops-nix
 ==========================================================================================
@@ -38,8 +38,8 @@
 ==========================================================================================
 ===============             networking                                     ===============
 ==========================================================================================
+✓ | domain					porkbun
 ~ | reverse proxy			caddy
-✗ | domain					porkbun
 ✗ | dyndns					ddclient + porkbun API
 ✗ | mesh network			tailscale? netbird? (extra reverse proxy layer?)
 ✗ | email alerts			msmtp + smtp2go? + ntfy?

@@ -53,7 +53,7 @@
                         type = lib.types.str;
                         description = "domain to be used for all configurations";
                         readOnly = true;
-                        default = "test.com";
+                        default = "matoo.dev";
                     };
 
                     stateVersion = lib.mkOption {
