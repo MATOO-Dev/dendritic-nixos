@@ -1,27 +1,29 @@
 {
-    flake.nixosModules.stirling-old = {
-        pkgs,
+    flake.nixosModules.stirling = {
         config,
-        mkContainer,
+        pkgs,
         ...
     }: {
-        server.reverseProxies.stirling = {
+        homelab.services.stirling = {
             subdomain = "pdf";
-            hostAddressSuffix = "1";
-            localAddressSuffix = "12";
-            ports.primary = 8080;
+            iconUrl = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/stirling-pdf.svg";
+            port = 8080;
         };
 
         containers.stirling = let
-            proxy = config.server.reverseProxies.stirling;
-        in
-            mkContainer proxy {
+            cfg = config.homelab.services.stirling;
+        in {
+            localAddress = cfg.localAddress;
+
+            config = {...}: {
+                networking.firewall.allowedTCPPorts = [cfg.port];
+
                 services.stirling-pdf = {
                     enable = true;
                     package = pkgs.stirling-pdf-free;
                     environment = {
-                        SERVER_HOST = proxy.localAddress;
-                        SERVER_PORT = 8080;
+                        SERVER_HOST = cfg.localAddress;
+                        SERVER_PORT = cfg.port;
                         SYSTEM_SHOWUPDATE = false;
                         SYSTEM_SHOWUPDATEONLYADMIN = false;
                         SECURITY_ENABLELOGIN = true;
@@ -29,5 +31,6 @@
                     };
                 };
             };
+        };
     };
 }

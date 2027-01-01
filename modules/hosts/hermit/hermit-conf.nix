@@ -28,12 +28,14 @@
                 localAddresses
                 ##################
                 calibre
+                copyparty
                 forgejo
                 glance
                 immich
                 navidrome
                 paperless
                 sharry
+                stirling
                 vaultwarden
                 ##################
                 ##################

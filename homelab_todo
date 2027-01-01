@@ -10,9 +10,11 @@
 ~ | documents				paperless-ngx
 ~ | ebooks					calibre-web-nextgen
 ~ | file sharing			sharry
+~ | files					copyparty
 ~ | git						forgejo
 ~ | music					navidrome
 ~ | passwords 				vaulwarden
+~ | pdf editing				stirling
 ~ | photos					immich
 ~ | secrets					sops-nix
 ==========================================================================================
@@ -25,12 +27,10 @@
 ✗ | bookmarks				linkwarden
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
-✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | messaging				fluxer + matrix
 ✗ | pastebin				microbin
-✗ | pdf editing				stirling
 ✗ | speedtest				speedtester?
 ✗ | ssh						nixos
 ✗ | translations			libretranslate

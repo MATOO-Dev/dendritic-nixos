@@ -12,11 +12,11 @@
 
                 # meshnet-only, starts at 10
                 vaultwarden.localSuffix = 10;
-                # copyparty.localSuffix = 11;
+                copyparty.localSuffix = 11;
                 navidrome.localSuffix = 12;
                 immich.localSuffix = 13;
                 paperless.localSuffix = 14;
-                # stirling.localSuffix = 15;
+                stirling.localSuffix = 15;
 
                 # accounts & links, starts at 30
                 glance.localSuffix = 30;
