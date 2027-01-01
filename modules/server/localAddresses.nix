@@ -22,7 +22,7 @@
                 glance.localSuffix = 30;
                 forgejo.localSuffix = 31;
                 calibre.localSuffix = 32;
-                gokapi.localSuffix = 33;
+                sharry.localSuffix = 33;
                 # microbin.localSuffix = 34;
                 # tangled.localSuffix = 35;
 

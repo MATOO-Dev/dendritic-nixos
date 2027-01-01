@@ -87,7 +87,6 @@
                                     route {
                                     	${lib.optionalString service.publicAccess "import anubis"} 
                                     	# ${lib.optionalString (service.publicAccess == false) "import meshnet"}
-                                    	# ${lib.optionalString (service.authBypass != null) "${service.authBypass}"}
                                     	${lib.optionalString (service.subdomain != "auth") "import authelia"}
                                     	reverse_proxy ${service.localAddress}:${toString port}
                                     }

@@ -66,6 +66,9 @@
         # simple file server
         copyparty.url = "github:9001/copyparty";
 
+        # file sharing service
+        sharry.url = "github:eikek/sharry";
+
         # secrets
         sops-nix.url = "github:Mic92/sops-nix";
         sops-nix.inputs.nixpkgs.follows = "nixpkgs";

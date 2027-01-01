@@ -8,7 +8,7 @@
 ~ | bot protection			anubis
 ~ | dashboard				glance
 ~ | ebooks					calibre-web-nextgen
-~ | file sharing			sharry (pingvin share x?)
+~ | file sharing			sharry
 ~ | git						forgejo
 ~ | secrets					sops-nix
 ==========================================================================================

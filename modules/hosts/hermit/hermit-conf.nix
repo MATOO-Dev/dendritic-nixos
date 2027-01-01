@@ -30,7 +30,7 @@
                 calibre
                 forgejo
                 glance
-                gokapi
+                sharry
                 ##################
                 ##################
                 # copyparty-old
