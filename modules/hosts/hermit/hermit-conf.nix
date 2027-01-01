@@ -32,6 +32,8 @@
                 forgejo
                 glance
                 immich
+                microbin
+                linkwarden
                 navidrome
                 paperless
                 sharry
@@ -39,11 +41,7 @@
                 vaultwarden
                 ##################
                 ##################
-                # copyparty-old
-                # linkwarden-old
                 # # mailer-old
-                # microbin-old
-                # stirling-old
             ]
             ++ [
                 # TODO: name

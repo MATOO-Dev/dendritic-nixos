@@ -23,8 +23,8 @@
                 forgejo.localSuffix = 31;
                 calibre.localSuffix = 32;
                 sharry.localSuffix = 33;
-                # microbin.localSuffix = 34;
-                # linkwarden.localSuffix = 35;
+                microbin.localSuffix = 34;
+                linkwarden.localSuffix = 35;
                 # tangled.localSuffix = 36;
 
                 # mailer ???

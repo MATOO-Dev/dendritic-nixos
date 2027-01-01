@@ -5,6 +5,7 @@
 ===============             ~ = working, not or minimally configured       ===============
 ==========================================================================================
 ~ | SSO						authelia
+~ | bookmarks				linkwarden
 ~ | bot protection			anubis
 ~ | dashboard				glance
 ~ | documents				paperless-ngx
@@ -17,6 +18,7 @@
 ~ | pdf editing				stirling
 ~ | photos					immich
 ~ | secrets					sops-nix
+~ | pastebin				microbin
 ==========================================================================================
 ===============             ✗ = not started or not working yet             ===============
 ==========================================================================================
@@ -24,13 +26,11 @@
 ✗ | ad blocking				pihole or adguard home
 ✗ | backups					restic? borgbackup? checkhealth.io ping?
 ✗ | blocking				fail2ban (bans repeated failed logins, included in authelia)
-✗ | bookmarks				linkwarden
 ✗ | excalidraw				excaliself? 
 ✗ | file sync				syncthing (no seperate instances for different users!)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
 ✗ | messaging				fluxer + matrix
-✗ | pastebin				microbin
 ✗ | speedtest				speedtester?
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
