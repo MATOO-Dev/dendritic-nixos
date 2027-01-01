@@ -11,11 +11,11 @@
                 # tarpit.localSuffix = 6;
 
                 # meshnet-only, starts at 10
-                # vaultwarden.localSuffix = 10;
+                vaultwarden.localSuffix = 10;
                 # copyparty.localSuffix = 11;
-                # navidrome.localSuffix = 12;
-                # immich.localSuffix = 13;
-                # paperless.localSuffix = 14;
+                navidrome.localSuffix = 12;
+                immich.localSuffix = 13;
+                paperless.localSuffix = 14;
                 # stirling.localSuffix = 15;
 
                 # accounts & links, starts at 30
@@ -24,7 +24,8 @@
                 calibre.localSuffix = 32;
                 sharry.localSuffix = 33;
                 # microbin.localSuffix = 34;
-                # tangled.localSuffix = 35;
+                # linkwarden.localSuffix = 35;
+                # tangled.localSuffix = 36;
 
                 # mailer ???
             };

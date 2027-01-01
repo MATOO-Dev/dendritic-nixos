@@ -30,18 +30,18 @@
                 calibre
                 forgejo
                 glance
+                immich
+                navidrome
+                paperless
                 sharry
+                vaultwarden
                 ##################
                 ##################
                 # copyparty-old
-                # immich-old
                 # linkwarden-old
                 # # mailer-old
                 # microbin-old
-                # navidrome-old
-                # paperless-old
                 # stirling-old
-                # vaultwarden-old
             ]
             ++ [
                 # TODO: name

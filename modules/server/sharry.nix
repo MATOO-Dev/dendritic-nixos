@@ -8,6 +8,7 @@
             subdomain = "send";
             iconUrl = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sharry.svg";
             port = 9090;
+            publicAccess = true;
         };
 
         containers.sharry = let

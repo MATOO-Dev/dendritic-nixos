@@ -102,12 +102,6 @@
                                     description = "whether to make this service accessible without mesh network";
                                     default = false;
                                 };
-
-                                authBypass = lib.mkOption {
-                                    type = lib.types.nullOr lib.types.str;
-                                    description = "optional caddy bypass snippet to be applied before authelia";
-                                    default = null;
-                                };
                             };
                         }));
                     };

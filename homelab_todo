@@ -7,9 +7,13 @@
 ~ | SSO						authelia
 ~ | bot protection			anubis
 ~ | dashboard				glance
+~ | documents				paperless-ngx
 ~ | ebooks					calibre-web-nextgen
 ~ | file sharing			sharry
 ~ | git						forgejo
+~ | music					navidrome
+~ | passwords 				vaulwarden
+~ | photos					immich
 ~ | secrets					sops-nix
 ==========================================================================================
 ===============             ✗ = not started or not working yet             ===============
@@ -24,13 +28,9 @@
 ✗ | files					copyparty (3rd party repo)
 ✗ | game server				depends on the game
 ✗ | git alt					tangled knot + spindle + client + index + pds (3rd party repo)
-✗ | letters					paperless-ngx
 ✗ | messaging				fluxer + matrix
-✗ | music					navidrome
-✗ | passwords 				vaultwarden
 ✗ | pastebin				microbin
 ✗ | pdf editing				stirling
-✗ | photos					immich
 ✗ | speedtest				speedtester?
 ✗ | ssh						nixos
 ✗ | translations			libretranslate
