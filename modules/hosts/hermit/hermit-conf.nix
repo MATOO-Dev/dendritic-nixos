@@ -10,7 +10,7 @@
                 admin
                 bootloader
                 extraPackages
-                # fonts
+                fonts
                 graphics
                 input
                 kernel
