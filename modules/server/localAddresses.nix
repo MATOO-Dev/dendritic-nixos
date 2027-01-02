@@ -7,8 +7,9 @@
                 caddy.localSuffix = 2;
                 anubis.localSuffix = 3;
                 authelia.localSuffix = 4;
-                # meshnet.localSuffix = 5;
-                # tarpit.localSuffix = 6;
+                lldap.localSuffix = 5;
+                # meshnet.localSuffix = 6;
+                # tarpit.localSuffix = 7;
 
                 # meshnet-only, starts at 10
                 vaultwarden.localSuffix = 10;

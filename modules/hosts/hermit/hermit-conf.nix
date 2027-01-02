@@ -25,6 +25,7 @@
                 authelia
                 caddy
                 homelab
+                lldap
                 localAddresses
                 ##################
                 calibre
